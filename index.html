@@ -1,34 +1,141 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Shakir Zari — Hardware · IoT · Cybersecurity</title>
   <style>
-    :root{
-      --bg:#070707;--panel:#0e0e0e;--text:#e6f7f2;--muted:#9aa9a3;--accent:#00d8a6;
-      font-family: Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+    :root {
+      --bg: #070707;
+      --panel: #0e0e0e;
+      --text: #e6f7f2;
+      --muted: #9aa9a3;
+      --accent: #00d8a6;
+      font-family: "Segoe UI", Inter, sans-serif;
     }
-    html,body{height:100%;margin:0;background:var(--bg);color:var(--text)}
-    header{padding:48px 16px 28px;text-align:center;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
-    h1{color:var(--accent);font-size:44px;margin:0 0 8px}
-    p.lead{margin:0;color:var(--muted)}
-    nav{margin-top:18px}
-    nav a{color:var(--accent);margin:0 14px;text-decoration:none;font-weight:600}
-    .container{max-width:980px;margin:48px auto;padding:0 18px}
-    section h2{font-size:28px;text-align:center;margin:36px 0 14px}
-    .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:18px}
-    .card{background:var(--panel);padding:0 0 18px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03);overflow:hidden}
-    .card img{width:100%;height:180px;object-fit:cover;display:block;border-bottom:1px solid rgba(255,255,255,0.08)}
-    .card-content{padding:18px}
-    .card h3{margin:0 0 8px;color:var(--accent);font-size:18px}
-    .card p{margin:0 0 12px;color:var(--muted);font-size:14px}
-    .card a{display:inline-block;padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--text);text-decoration:none;font-weight:600}
-    .card a:hover{background:var(--accent);color:var(--bg)}
-    footer{padding:28px;text-align:center;color:var(--muted);font-size:13px}
-    @media(max-width:420px){h1{font-size:32px}}
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      text-align: center;
+      padding: 48px 16px 28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+    }
+
+    h1 {
+      color: var(--accent);
+      font-size: 42px;
+      margin: 0 0 10px;
+    }
+
+    p.lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    nav {
+      margin-top: 18px;
+    }
+
+    nav a {
+      color: var(--accent);
+      margin: 0 14px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 48px auto;
+      padding: 0 16px;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 28px;
+      margin: 36px 0 14px;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 24px;
+      margin-top: 24px;
+
+    }
+
+    .card {
+
+      background: var(--panel);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .card a {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .card a:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px;
+      font-size: 13px;
+      color: var(--muted);
+    }
   </style>
 </head>
+
 <body>
   <header>
     <h1>Shakir Zari</h1>
@@ -45,41 +152,75 @@
   <div class="container">
     <section id="about">
       <h2>About Me</h2>
-      <p style="text-align:center;color:var(--muted);max-width:720px;margin:6px auto 0;">I am a hardware and IoT security researcher focused on embedded systems, firmware analysis, and wireless security. This site showcases my research, disclosed CVEs, and blog posts.</p>
+      <p style="text-align:center;color:var(--muted);max-width:720px;margin:auto;">
+        I am a hardware and IoT security researcher focused on embedded systems,
+        firmware analysis, and wireless security. This site showcases my
+        research, disclosed CVEs, and blog posts.
+      </p>
     </section>
 
     <section id="research">
       <h2>Research & Publications</h2>
       <div class="card-grid">
         <div class="card">
-          <img src="https://jerinsunny.github.io/assets/img/sonoff-firmware.jpg" alt="Sonoff Firmware Extraction">
+          <img src="assets/img/sonoff-firmware.jpg" alt="Sonoff Firmware Extraction" />
           <div class="card-content">
             <h3>Sonoff — Firmware Extraction (example)</h3>
-            <p>A hands-on walkthrough of extracting firmware from Sonoff devices — includes tools, steps, and lessons learned.</p>
-            <a href="https://jerinsunny.github.io/blogs/iotsecurity/2025/01/03/sonoff-firmware-extraction.html" target="_blank" rel="noopener">Open link</a>
+            <p>
+              A hands-on walkthrough of extracting firmware from Sonoff devices —
+              includes tools, steps, and lessons learned.
+            </p>
+            <a href="https://jerinsunny.github.io/blogs/iotsecurity/2025/01/03/sonoff-firmware-extraction.html" target="_blank">Open link</a>
           </div>
         </div>
 
         <div class="card">
-          <img src="https://jerinsunny.github.io/assets/img/rh850-glitch.jpg" alt="RH850 Voltage Glitching">
+          <img src="assets/img/rh850-glitch.jpg" alt="RH850 Voltage Glitching" />
           <div class="card-content">
             <h3>RH850 Voltage Glitching</h3>
-            <p>Research article showing voltage glitching techniques on RH850 microcontrollers and experimental results.</p>
-            <a href="https://jerinsunny.github.io/blogs/2024/02/14/rh850-voltage-glitching.html" target="_blank" rel="noopener">Open link</a>
+            <p>
+              Research article showing voltage glitching techniques on RH850
+              microcontrollers and experimental results.
+            </p>
+            <a href="https://jerinsunny.github.io/blogs/2024/02/14/rh850-voltage-glitching.html" target="_blank">Open link</a>
           </div>
         </div>
 
         <div class="card">
-          <img src="https://jerinsunny.github.io/assets/img/stm32-glitch.jpg" alt="STM32 Voltage Glitching">
+          <img src="assets/img/stm32-glitch.jpg" alt="STM32 Voltage Glitching Lab" />
+
           <div class="card-content">
             <h3>STM32 Voltage Glitching Lab</h3>
-            <p>Collection of experiments and resources for STM32 voltage glitching and fault injection.</p>
-            <a href="https://jerinsunny.github.io/stm32_vglitch/" target="_blank" rel="noopener">Open link</a>
+            <p>
+
+              Collection of experiments and resources for STM32 voltage glitching
+              and fault injection.
+            </p>
+
+            <a href="https://jerinsunny.github.io/stm32_vglitch/" target="_blank">Open link</a>
           </div>
-      <h2>Blog</h2>
-      <p style="text-align:center;color:var(--muted);">Blog posts will appear here. Use <code>blog.html</code> for an index of posts.</p>
+
+        </div>
+
+      </div>
     </section>
 
+
+    <section id="cves">
+      <h2>Disclosed CVEs</h2>
+      <p style="text-align:center;color:var(--muted);">No public CVEs listed yet.</p>
+    </section>
+
+    <section id="blog">
+      <h2>Blog</h2>
+      <p style="text-align:center;color:var(--muted);">Blog posts coming soon.</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="text-align:center;color:var(--muted);">
+        Email: <a href="mailto:shakirzari.22@gmail.com" style="color:var(--accent);text-decoration:none;">shakirzari.22@gmail.com</a>
+      </p>
     </section>
   </div>
 
@@ -88,15 +229,4 @@
   </footer>
 </body>
 </html>
-    <section id="contact">
-      <h2>Contact</h2>
-      <p style="text-align:center;color:var(--muted);">Email: <a href="mailto:shakirzari.22@gmail.com" style="color:var(--accent);text-decoration:none;">shakirzari.22@gmail.com</a></p>
-    </section>
 
-    <section id="blog">
-    <section id="cves">
-      <h2>Disclosed CVEs</h2>
-      <p style="text-align:center;color:var(--muted);">No public CVEs listed yet — add them here as cards or a table.</p>
-        </div>
-      </div>
-    </section>
