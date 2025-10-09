@@ -1,0 +1,82 @@
+:root {
+  --bg:#050506;
+  --panel:#0b0c0d;
+  --muted:#9aa9a3;
+  --accent:#00ffcc;
+  --accent-2:#00c2a6;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html,body {
+  margin:0;
+  background:linear-gradient(180deg,#030303 0%, #070707 100%);
+  color:#dffbf2;
+}
+
+/* header */
+header {
+  text-align:center;
+  padding:40px 10px 18px;
+  background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.03));
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  box-shadow:0 0 25px rgba(0,255,200,0.08);
+}
+h1 {
+  font-size:44px;
+  color:var(--accent);
+  margin:0;
+  text-shadow:0 2px 14px rgba(0,255,200,0.06);
+}
+p.lead {margin:8px 0 0;color:var(--muted);}
+nav {margin-top:16px;}
+nav a {
+  color:var(--accent);
+  margin:0 12px;
+  text-decoration:none;
+  font-weight:700;
+}
+nav a:hover {color:var(--accent-2);}
+
+/* footer */
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  padding:28px 8px;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+
+/* containers */
+.container {max-width:1100px;margin:40px auto;padding:0 18px;}
+h2 {text-align:center;font-size:28px;margin-bottom:24px;color:#e9fff9;}
+
+/* cards (research section) */
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+.card {
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.2));
+  border:1px solid rgba(0,255,200,0.05);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+  transition:transform .25s ease, box-shadow .25s ease;
+  display:flex;flex-direction:column;
+}
+.card:hover {transform:translateY(-8px);box-shadow:0 18px 60px rgba(0,255,200,0.12);}
+  color:var(--accent);text-decoration:none;font-weight:700;
+}
+.tag {
+  margin-left:auto;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,0.25);
+  color:var(--muted);font-size:12px;
+  transition:all .25s ease;
+}
+.btn:hover {background:var(--accent);color:#051010;box-shadow:0 0 20px rgba(0,255,200,0.5);}
+.thumb {width:100%;height:180px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,0.03);}
+.card-body {padding:18px;flex:1 1 auto;display:flex;flex-direction:column;}
+  padding:9px 12px;border-radius:8px;border:1px solid rgba(0,255,200,0.3);
+.meta {font-size:12px;color:var(--muted);margin-bottom:8px;}
+.title {color:var(--accent);font-weight:800;margin:0 0 10px;font-size:18px;}
+.desc {color:#9fbfb1;flex:1 1 auto;margin-bottom:12px;line-height:1.5;}
