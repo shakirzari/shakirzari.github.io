@@ -116,32 +116,49 @@ h2 {
 }
 
 /* ================================
-👤 Intro Section
+👨‍💻 Welcome / Intro Section (Glowing Card Style)
 ================================= */
-.intro {
-  max-width: 900px;
-  margin: 40px auto;
-  padding: 30px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.30));
-  border: 1px solid rgba(0, 255, 200, 0.22);
-  border-radius: 14px;
-  box-shadow: 0 0 30px rgba(0, 255, 200, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+.intro-box {
+  max-width: 950px;
+  margin: 50px auto;
+  padding: 40px;
+  background: linear-gradient(180deg, rgba(0, 255, 200, 0.05), rgba(0, 0, 0, 0.6));
+  border: 1px solid rgba(0, 255, 200, 0.25);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 255, 200, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
 }
 
-.intro p {
-  font-size: 17px;
-  color: #cfeee6;
-  margin-bottom: 18px;
-}
-
-.intro strong {
+.intro-box h2 {
+  text-align: center;
+  font-size: 32px;
   color: var(--accent);
+  margin-bottom: 25px;
+  text-shadow: 0 0 15px rgba(0, 255, 200, 0.5);
 }
 
-.intro em {
+.intro-box p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  color: #dffbf2;
+}
+
+.intro-box strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.intro-box em {
   color: #ff4e85;
   font-style: normal;
   font-weight: bold;
+}
+
+.intro-box span.highlight {
+  color: #ffb84d;
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(255, 184, 77, 0.6);
 }
 
 /* ================================
