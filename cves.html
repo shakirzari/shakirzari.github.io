@@ -2,24 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CVEs — Shakir Zari</title>
+  <title>Disclosed CVEs — Shakir Zari</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
-  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
   <style>
-    /* CVE list styling (Payatu-like cards) */
-    .cve-list{max-width:1100px;margin:32px auto;padding:0 18px;display:grid;gap:22px}
+    /* Hacker neon cards */
+    .cve-wrap{max-width:1100px;margin:36px auto;padding:0 18px;display:grid;gap:24px}
     .cve-card{
-      background:#fff;color:#111;border-radius:14px;padding:18px 22px;
-      box-shadow:0 10px 30px rgba(0,0,0,.25);
-      border:2px solid #ff3358; /* red accent */
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+      border:1px solid rgba(0,255,200,0.20);
+      border-radius:16px;
+      box-shadow:0 14px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.04);
+      padding:18px 22px;
+      transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
     }
-    .cve-card h3{margin:0 0 8px;font-size:18px;font-weight:800}
-    .cve-card h3 a{color:#e21b3c;text-decoration:none}
-    .cve-card h3 a:hover{text-decoration:underline}
-    .cve-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;border-top:1px solid #ffd3dc;padding-top:12px}
-    .cve-item{min-width:220px}
-    .cve-label{font-weight:700;color:#6b6f72}
+    .cve-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 22px 60px rgba(0,255,200,.18);
+      border-color:rgba(0,255,200,0.45);
+    }
+    .cve-title{margin:0 0 10px;font-size:20px;font-weight:800;color:#00ffcc}
+    .cve-title a{color:#00ffcc;text-decoration:none}
+    .cve-title a:hover{text-decoration:underline}
+    .cve-meta{
+      display:flex;flex-wrap:wrap;gap:18px;
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top:10px;padding-top:12px;
+      color:#cfeee6
+    }
+    .cve-meta b{color:#9bd9cc}
   </style>
 </head>
 <body>
@@ -34,53 +45,56 @@
   </nav>
 </header>
 
-<div class="cve-list">
-  <!-- CVE CARD EXAMPLE 1 -->
+<main class="cve-wrap">
+  <!-- CVE block 1 -->
   <article class="cve-card">
-    <h3>
+    <h3 class="cve-title">
       <a href="cves/cve-2021-35952.html">
-        Lack of Bluetooth LE pairing and access control in Fastrack reflex 2.0 activity tracker
+        Lack of Bluetooth LE pairing and access control in Fastrack Reflex 2.0 activity tracker
       </a>
     </h3>
-    <div class="cve-row">
-      <div class="cve-item"><span class="cve-label">CVE-ID:</span> CVE-2021-35952</div>
-      <div class="cve-item"><span class="cve-label">Reported On:</span> 17/11/2020</div>
-      <div class="cve-item"><span class="cve-label">Publish On:</span> 30/06/2021</div>
-      <div class="cve-item"><span class="cve-label">Vendor:</span> Fastrack</div>
-      <div class="cve-item"><span class="cve-label">Product:</span> Fastrack Reflex 2.0 Activity Tracker</div>
+    <div class="cve-meta">
+      <div><b>CVE-ID:</b> CVE-2021-35952</div>
+      <div><b>Reported On:</b> 17/11/2020</div>
+      <div><b>Publish On:</b> 30/06/2021</div>
+      <div><b>Vendor:</b> Fastrack</div>
+      <div><b>Product:</b> Fastrack Reflex 2.0 Activity Tracker</div>
     </div>
   </article>
 
-  <!-- Duplicate the block below for more CVEs -->
+  <!-- CVE block 2 -->
   <article class="cve-card">
-    <h3>
+    <h3 class="cve-title">
       <a href="cves/cve-2021-35951.html">
         Unauthenticated Firmware Update in Fastrack Reflex 2.0 Activity Tracker
       </a>
     </h3>
-    <div class="cve-row">
-      <div class="cve-item"><span class="cve-label">CVE-ID:</span> CVE-2021-35951</div>
-      </a>
-    </h3>
-    <div class="cve-row">
-      <div class="cve-item"><span class="cve-label">CVE-ID:</span> CVE-2021-35953</div>
-      <div class="cve-item"><span class="cve-label">Reported On:</span> 17/11/2020</div>
-      <div class="cve-item"><span class="cve-label">Publish On:</span> 30/06/2021</div>
-      <div class="cve-item"><span class="cve-label">Vendor:</span> Fastrack</div>
-      <div class="cve-item"><span class="cve-label">Product:</span> Fastrack Reflex 2.0 Activity Tracker</div>
+    <div class="cve-meta">
+      <div><b>CVE-ID:</b> CVE-2021-35951</div>
+      <div><b>Reported On:</b> 17/11/2020</div>
+      <div><b>Publish On:</b> 30/06/2021</div>
+      <div><b>Vendor:</b> Fastrack</div>
+      <div><b>Product:</b> Fastrack Reflex 2.0 Activity Tracker</div>
     </div>
   </article>
-</div>
+
+  <!-- CVE block 3 -->
+  <article class="cve-card">
+    <h3 class="cve-title">
+      <a href="cves/cve-2021-35953.html">
+        Denial of service (Device Crashing) on Fastrack Reflex 2.0 activity tracker
+      </a>
+    </h3>
+    <div class="cve-meta">
+      <div><b>CVE-ID:</b> CVE-2021-35953</div>
+      <div><b>Reported On:</b> 17/11/2020</div>
+      <div><b>Publish On:</b> 30/06/2021</div>
+      <div><b>Vendor:</b> Fastrack</div>
+      <div><b>Product:</b> Fastrack Reflex 2.0 Activity Tracker</div>
+    </div>
+  </article>
+</main>
 
 <footer>© 2025 Shakir Zari</footer>
 </body>
 </html>
-    <h3>
-      <a href="cves/cve-2021-35953.html">
-        Denial of service (Device Crashing) on Fastrack reflex 2.0 activity tracker
-  </article>
-
-  <article class="cve-card">
-      <div class="cve-item"><span class="cve-label">Reported On:</span> 17/11/2020</div>
-      <div class="cve-item"><span class="cve-label">Publish On:</span> 30/06/2021</div>
-      <div class="cve-item"><span class="cve-label">Vendor:</span> Fastrack</div>
