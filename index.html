@@ -7,6 +7,47 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
+  <style>
+    /* Hacker-style intro section */
+    .intro {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.30));
+      border: 1px solid rgba(0,255,200,0.22);
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(0,255,200,0.10), inset 0 1px 0 rgba(255,255,255,0.05);
+      text-align: left;
+    }
+
+    .intro h2 {
+      color: #00ffcc;
+      font-size: 32px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(0,255,200,0.42);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .intro p {
+      font-size: 17px;
+      line-height: 1.7;
+      color: #cfeee6;
+      margin-bottom: 18px;
+    }
+
+    .intro strong {
+      color: #00ffcc;
+    }
+
+    .intro em {
+      color: #ff4e85;
+      font-style: normal;
+      font-weight: bold;
+    }
+  </style>
 </head>
 <body>
   <header>
@@ -22,10 +63,21 @@
   </header>
 
   <div class="container">
-    <h2>Welcome</h2>
-    <p style="text-align:center;color:var(--muted);max-width:700px;margin:auto;">
-      This portfolio showcases my work in hardware, IoT, and embedded security research.
-    </p>
+    <section class="intro">
+      <h2>Welcome</h2>
+      <p>
+        I’m <strong>Shakir Zari</strong> — an IoT and hardware security researcher passionate about breaking, reverse-engineering, and securing the devices that power our connected world.
+        With over <strong>8 years of hands-on experience</strong> in vulnerability assessment, hardware penetration testing, and embedded system exploitation, I’ve helped secure everything from
+        smart home devices and medical equipment to automotive ECUs and wearable tech.
+      </p>
+      <p>
+        My work focuses on <strong>debug interface exploitation, firmware extraction and analysis, fault injection, and wireless protocol security</strong>. 
+        I’ve reported multiple CVEs, designed custom hardware hacking tools like <em>EXPLIoT Nano</em> and <em>Bus Auditor</em>, and delivered trainings at leading security conferences.
+      </p>
+      <p>
+        This portfolio is a collection of my research, disclosed vulnerabilities, hardware projects, and thoughts on the evolving landscape of IoT security.
+      </p>
+    </section>
   </div>
 
   <footer>© 2025 Shakir Zari — Built with GitHub Pages</footer>
