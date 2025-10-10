@@ -1,36 +1,86 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CVEs — Shakir Zari</title>
-
-  <!-- Styles -->
   <link rel="stylesheet" href="assets/css/style.css">
-
-  <!-- Favicon -->
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <style>
+    /* CVE list styling (Payatu-like cards) */
+    .cve-list{max-width:1100px;margin:32px auto;padding:0 18px;display:grid;gap:22px}
+    .cve-card{
+      background:#fff;color:#111;border-radius:14px;padding:18px 22px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      border:2px solid #ff3358; /* red accent */
+    }
+    .cve-card h3{margin:0 0 8px;font-size:18px;font-weight:800}
+    .cve-card h3 a{color:#e21b3c;text-decoration:none}
+    .cve-card h3 a:hover{text-decoration:underline}
+    .cve-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px;border-top:1px solid #ffd3dc;padding-top:12px}
+    .cve-item{min-width:220px}
+    .cve-label{font-weight:700;color:#6b6f72}
+  </style>
 </head>
-
 <body>
-  <header>
-    <h1>Disclosed CVEs</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="cves.html">CVEs</a>
-      <a href="blog.html">Blog</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </header>
+<header>
+  <h1>Disclosed CVEs</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="research.html">Research</a>
+    <a href="cves.html">CVEs</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
 
-  <div class="container">
-    <p style="text-align:center;color:var(--muted);">
-      No public CVEs published yet. Check back soon.
-    </p>
-  </div>
+<div class="cve-list">
+  <!-- CVE CARD EXAMPLE 1 -->
+  <article class="cve-card">
+    <h3>
+      <a href="cves/cve-2021-35952.html">
+        Lack of Bluetooth LE pairing and access control in Fastrack reflex 2.0 activity tracker
+      </a>
+    </h3>
+    <div class="cve-row">
+      <div class="cve-item"><span class="cve-label">CVE-ID:</span> CVE-2021-35952</div>
+      <div class="cve-item"><span class="cve-label">Reported On:</span> 17/11/2020</div>
+      <div class="cve-item"><span class="cve-label">Publish On:</span> 30/06/2021</div>
+      <div class="cve-item"><span class="cve-label">Vendor:</span> Fastrack</div>
+      <div class="cve-item"><span class="cve-label">Product:</span> Fastrack Reflex 2.0 Activity Tracker</div>
+    </div>
+  </article>
 
-  <footer>© 2025 Shakir Zari</footer>
+  <!-- Duplicate the block below for more CVEs -->
+  <article class="cve-card">
+    <h3>
+      <a href="cves/cve-2021-35951.html">
+        Unauthenticated Firmware Update in Fastrack Reflex 2.0 Activity Tracker
+      </a>
+    </h3>
+    <div class="cve-row">
+      <div class="cve-item"><span class="cve-label">CVE-ID:</span> CVE-2021-35951</div>
+      </a>
+    </h3>
+    <div class="cve-row">
+      <div class="cve-item"><span class="cve-label">CVE-ID:</span> CVE-2021-35953</div>
+      <div class="cve-item"><span class="cve-label">Reported On:</span> 17/11/2020</div>
+      <div class="cve-item"><span class="cve-label">Publish On:</span> 30/06/2021</div>
+      <div class="cve-item"><span class="cve-label">Vendor:</span> Fastrack</div>
+      <div class="cve-item"><span class="cve-label">Product:</span> Fastrack Reflex 2.0 Activity Tracker</div>
+    </div>
+  </article>
+</div>
+
+<footer>© 2025 Shakir Zari</footer>
 </body>
 </html>
+    <h3>
+      <a href="cves/cve-2021-35953.html">
+        Denial of service (Device Crashing) on Fastrack reflex 2.0 activity tracker
+  </article>
+
+  <article class="cve-card">
+      <div class="cve-item"><span class="cve-label">Reported On:</span> 17/11/2020</div>
+      <div class="cve-item"><span class="cve-label">Publish On:</span> 30/06/2021</div>
+      <div class="cve-item"><span class="cve-label">Vendor:</span> Fastrack</div>
