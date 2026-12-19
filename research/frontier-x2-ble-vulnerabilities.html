@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CVE-2026-5768 — Fourth Frontier Frontier X2 BLE Vulnerabilities — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <style>
+    .poster-img {
+      display: block;
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 8px;
+    }
+    .tag-chip {
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(0, 255, 200, 0.08);
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .video-grid {
+      display: grid;
+      gap: 20px;
+      margin: 16px 0;
+    }
+    .video-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(0, 255, 200, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .video-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--accent);
+    }
+    .video-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #b7ded3;
+    }
+    .video-card video {
+      width: 100%;
+      max-height: 540px;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      border-radius: 12px;
+      background: #111;
+      margin-top: 14px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../research.html">&larr; Back to Research</a>
+  <article class="article-card">
+    <h2 class="article-title">Fourth Frontier Frontier X2 &amp; Mobile App — BLE Authentication Vulnerabilities (CVE-2026-5768)</h2>
+    <p class="article-subtitle">Unauthenticated BLE access, peripheral impersonation, and fabricated health telemetry injection — disclosed through CISA (ICSMA-26-148-01).</p>
+    <div class="article-meta">
+      <span>By <strong>Shakir Zari &amp; Jerin Sunny</strong></span>
+      <span>·</span>
+      <span>Disclosed: May 29, 2026</span>
+      <span>·</span>
+      <span>CVSS 3.1: <strong>8.8 High</strong></span>
+      <span>·</span>
+      <span>Medical Device &amp; BLE Security</span>
+    </div>
+
+    <img class="poster-img" src="../assets/img/posts/frontier-x2/poster.jpg" alt="CVE-2026-5768 — Frontier X2 BLE Authentication Flaw Poster">
+
+    <div class="article-content">
+      <p><strong>Finally disclosed!</strong> Security vulnerabilities affecting the <strong>Fourth Frontier Frontier X2</strong> smart heart monitor and the <strong>Frontier X Mobile Application</strong> have been publicly disclosed through <strong>CISA</strong> (<code>ICSMA-26-148-01</code>) and <strong>VINCE</strong> under <strong>CVE-2026-5768</strong>.</p>
+
+      <p>The findings included:</p>
+      <ul>
+        <li>Unauthenticated BLE access to critical GATT characteristics</li>
+        <li>BLE peripheral impersonation</li>
+        <li>Unauthorized activity manipulation (start/stop activity, vibrations, DoS, fuzzing)</li>
+        <li>Fabricated health telemetry and health data injection (heart rate, breathing rate, strain, and other health readings)</li>
+      </ul>
+
+      <blockquote>
+        These vulnerabilities allow attackers within BLE range to interact with the Frontier X2 without proper authentication and impersonate legitimate devices to manipulate data in the Frontier X mobile application.
+      </blockquote>
+
+      <p>Research conducted with <a href="https://www.linkedin.com/in/jerin-sunny/" target="_blank" rel="noopener noreferrer">Jerin Sunny</a> and reported to CISA.</p>
+
+      <h2>Technical Summary</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th>CVE-ID / Advisory</th>
+            <td><a href="../cves/cve-2026-5768.html"><strong>CVE-2026-5768</strong></a> · CISA ICS Medical Advisory <code>ICSMA-26-148-01</code></td>
+          </tr>
+          <tr>
+            <th>Vendor</th>
+            <td>Fourth Frontier</td>
+          </tr>
+          <tr>
+            <th>Affected Products</th>
+            <td>Frontier X2 (all versions), Frontier X Android app (<code>&lt; 15.0.0</code>), Frontier X iOS app (<code>&lt; 25.0.0</code>)</td>
+          </tr>
+          <tr>
+            <th>CVSS v3.1 (CVE)</th>
+            <td><strong>8.8 (High)</strong> — <code>CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></td>
+          </tr>
+          <tr>
+            <th>Findings</th>
+            <td>
+              <strong>BL-01</strong> (CVSS 8.8 High): Unauthenticated BLE communication on GATT handle <code>0x0023</code> (start/stop activity, DoS, fuzzing).<br>
+              <strong>BL-02</strong> (CVSS 8.0 High): Lack of device authentication — cloning BLE advertisements to impersonate a Frontier X2 and inject fake health telemetry.
+            </td>
+          </tr>
+          <tr>
+            <th>Published Date</th>
+            <td>May 29, 2026</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Proof-of-Concept Demo Videos</h2>
+      <div class="video-grid">
+        <div class="video-card">
+          <h3>BL-01 — Unauthenticated BLE Communication</h3>
+          <p>Writing directly to GATT handle <code>0x0023</code> without pairing authentication to trigger start/stop activity, vibrations, and DoS conditions.</p>
+          <video controls preload="metadata">
+            <source src="../assets/videos/frontier-x2/Bl-01.webm" type="video/webm">
+            Your browser does not support WebM video. <a href="../assets/videos/frontier-x2/Bl-01.webm">Download BL-01.webm</a>.
+          </video>
+        </div>
+        <div class="video-card">
+          <h3>BL-02 — BLE Device Impersonation &amp; Fake Health Telemetry</h3>
+          <p>Cloning Frontier X2 advertisements and exposing matching GATT characteristics to connect to the Frontier X app and inject fabricated health data.</p>
+          <video controls preload="metadata">
+            <source src="../assets/videos/frontier-x2/Bl-02.webm" type="video/webm">
+            Your browser does not support WebM video. <a href="../assets/videos/frontier-x2/Bl-02.webm">Download BL-02.webm</a>.
+          </video>
+        </div>
+      </div>
+
+      <h2>Full Vulnerability Assessment Report (PDF)</h2>
+      <p>The complete 6-page report (<code>ffx2_vas_report.pdf</code>) is hosted locally below:</p>
+      <div class="action-row">
+        <a class="btn" href="../assets/docs/ffx2_vas_report.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+        <a class="btn" href="../assets/docs/ffx2_vas_report.pdf" download>Download Report PDF</a>
+      </div>
+      <iframe class="pdf-frame" src="../assets/docs/ffx2_vas_report.pdf" title="Fourth Frontier X2 Vulnerability Assessment Report"></iframe>
+
+      <h2>References</h2>
+      <ul>
+        <li><a href="https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-148-01" target="_blank" rel="noopener noreferrer">CISA ICS Medical Advisory — ICSMA-26-148-01</a></li>
+        <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-5768" target="_blank" rel="noopener noreferrer">CVE.org Record — CVE-2026-5768</a></li>
+        <li><a href="https://github.com/jerinsunny/frontier_x2_pentest" target="_blank" rel="noopener noreferrer">Technical Research &amp; Artifacts Repository (GitHub)</a></li>
+        <li><a href="https://windowsforum.com/threads/cisa-warns-frontier-x2-ble-auth-flaw-can-spoof-ecg-and-health-readings.420539/" target="_blank" rel="noopener noreferrer">Press Coverage — CISA Warns: Frontier X2 BLE Auth Flaw Can Spoof ECG and Health Readings</a></li>
+      </ul>
+
+      <div class="tag-row">
+        <span class="tag-chip">#CyberSecurity</span>
+        <span class="tag-chip">#BLE</span>
+        <span class="tag-chip">#BluetoothSecurity</span>
+        <span class="tag-chip">#IoTSecurity</span>
+        <span class="tag-chip">#MedicalDeviceSecurity</span>
+        <span class="tag-chip">#HealthcareIoT</span>
+        <span class="tag-chip">#SecurityResearch</span>
+        <span class="tag-chip">#ResponsibleDisclosure</span>
+        <span class="tag-chip">#EmbeddedSecurity</span>
+      </div>
+    </div>
+
+    <div class="article-archive-note">
+      Research &amp; report by Shakir Zari and Jerin Sunny. Report PDF, PoC videos, and poster image are hosted locally on sha256.in.
+    </div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>
