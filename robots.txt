@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sha256.in/sitemap.xml

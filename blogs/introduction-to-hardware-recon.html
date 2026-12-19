@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT Security — Part 13: Introduction to Hardware Recon — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../blog.html">&larr; Back to Blog</a>
+  <article class="article-card">
+    <h2 class="article-title">IoT Security — Part 13: Introduction to Hardware Recon</h2>
+    <p class="article-subtitle">A deep dive into the first step of hardware hacking: identifying components, interfaces, and attack vectors on embedded devices.</p>
+    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Published: September 1, 2020</span><span>·</span><span>Blog</span></div>
+    
+    <div class="article-content">
+<div>
+<h1><span class="ez-toc-section" id="IoT_Security_Part_13_Introduction_to_Hardware_Recon"></span>IoT Security Part 13 (Introduction to Hardware Recon)<span class="ez-toc-section-end"></span></h1>
+<p>This blog is part of the IoT Security series where we discuss the basic concepts pertaining to the IoT/IIoT eco-system and its security. If you have not gone through the previous blogs in the series, I would urge you to go through those first. In case you are only interested in the basics of Hardware recon, feel free to continue.</p><div id="ez-toc-container" class="ez-toc-v2_0_55 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title ">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" role="button"><label for="item-651b39f3ee99d"><span class><span>Toggle</span><span class="ez-toc-icon-toggle-span"></span></span></label><input type="checkbox" id="item-651b39f3ee99d"></a></span></div>
+<nav><ul class="ez-toc-list ez-toc-list-level-1 "><li class="ez-toc-page-1 ez-toc-heading-level-1"><a class="ez-toc-link ez-toc-heading-1" href="#IoT_Security_Part_13_Introduction_to_Hardware_Recon" title="IoT Security Part 13 (Introduction to Hardware Recon)">IoT Security Part 13 (Introduction to Hardware Recon)</a><ul class="ez-toc-list-level-2"><li class="ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-2" href="#Importance_of_Hardware_Recon" title="Importance of Hardware Recon">Importance of Hardware Recon</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-3" href="#Hardware_Tools" title="Hardware Tools">Hardware Tools</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-4" href="#Basic_knowledge_of_electronics" title="Basic knowledge of electronics:">Basic knowledge of electronics:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-5" href="#Different_types_of_packages_of_components" title="Different types of packages of components:">Different types of packages of components:</a><ul class="ez-toc-list-level-3"><li class="ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-6" href="#Through-hole_mount_package" title="Through-hole mount package:">Through-hole mount package:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-7" href="#Surface_Mount_Package" title="Surface Mount Package:">Surface Mount Package:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-8" href="#Types_of_SMD_components" title="Types of SMD components:">Types of SMD components:</a></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-9" href="#Printed_Circuit_Board_PCB" title="Printed Circuit Board (PCB)">Printed Circuit Board (PCB)</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-10" href="#FCC_ID" title="FCC ID:">FCC ID:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-11" href="#Disassembly" title="Disassembly:">Disassembly:</a><ul class="ez-toc-list-level-3"><li class="ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-12" href="#PCB_Board_Analysis" title="PCB Board Analysis">PCB Board Analysis</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-13" href="#Chip_Analysis" title="Chip Analysis">Chip Analysis</a><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-14" href="#1_WINBOND" title="1. WINBOND:">1. WINBOND:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-15" href="#2_BROADCOM" title="2. BROADCOM:">2. BROADCOM:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-16" href="#3_FR9886" title="3. FR9886">3. FR9886</a></li><li class="ez-toc-page-1 ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-17" href="#4_MXIC" title="4. MXIC">4. MXIC</a></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-18" href="#Serial_Flash_Recon" title="Serial Flash Recon">Serial Flash Recon</a><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-19" href="#Interfacing_IC_with_our_computer" title="Interfacing IC with our computer">Interfacing IC with our computer</a></li><li class="ez-toc-page-1 ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-20" href="#5_Pinouts_headers" title="5. Pinouts (headers)">5. Pinouts (headers)</a></li></ul></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-21" href="#Conclusion" title="Conclusion:">Conclusion:</a></li></ul></li></ul></nav></div>
+<p><a href="https://payatu.com/blog/Admin-Payatu/iot-security-part-1-101-iot-introduction-architecture" target="_blank" rel="noopener noreferrer">IoT Security &#8211; Part 1 (101 &#8211; IoT Introduction And Architecture)</a></p>
+<p><a href="https://payatu.com/blog/dattatray/iot-security-%E2%80%93-part-12-mqtt-broker-security---101" target="_blank" rel="noopener noreferrer">IoT Security &#8211; Part 12 (MQTT Broker Security &#8211; 101)</a></p>
+<p>In this blog, we will discuss how to perform reconnaissance on hardware. The hardware comprises physical electronics components that include micro-controller, microprocessor, resistor, capacitor, LEDs, etc. which make a device work. The hardware reconnaissance process consists of several steps like device disassembly, looking at the various components, debug ports like UART, JTAG/SWD, identifying the chips, finding the respective datasheet, and finding the information from the datasheet. so let&#8217;s get into each of them.</p>
+<h2><span class="ez-toc-section" id="Importance_of_Hardware_Recon"></span>Importance of Hardware Recon<span class="ez-toc-section-end"></span></h2>
+<p>During the process of pentesting or security research in general, before starting to attack the target we have to have a complete understanding of the system even if it is a blackbox. The recon process helps in identifying different components that make up the system so we can gear our attacks towards what we know and what loopholes we have identified while understanding the system. During the recon, we identify pieces and connect those pieces to derive intelligent information that will help in compromising the security of the system. When attacking a hardware device, we need to first understand what is the hardware made up of i.e. what are the different components of the hardware to be able to create an effective threat model and mis-use cases to be used while finding vulnerabilities. We will see below what is the basic information derived during this process.</p>
+<h2><span class="ez-toc-section" id="Hardware_Tools"></span>Hardware Tools<span class="ez-toc-section-end"></span></h2>
+<p>We will need some key pieces of physical equipment to perform hardware reconnaissance.</p>
+<ol>
+<li>Multimeter:<br/>
+A multimeter is a very important tool for circuit probing. It will help us to test all the components and to measure resistance, voltage, and current level and electric continuity between two points.</li>
+<li>A soldering iron, Solder, Flux, Tweezer, Soldering wick, Cutter, Wire stripper:<br/>
+These are soldering tools, useful to add and remove the components from the PCB.</li>
+<li>Screwdriver set:<br/>
+Necessary for disassembling the device. Nowadays device disassembly is quite a tough job sometimes manufacturers use tamper protection to prevent people from gaining access to internal components of the device.</li>
+<li>Jumper wires:<br/>
+Useful to connect two devices electrically.</li>
+<li>Desoldering Pump/Hot Air Rework:<br/>
+The Desoldering pump requires removing SMD components without destroying the PCB with a suitable temperature.</li>
+<li>Magnifying Glass:<br/>
+Useful to see the components clearly and helps in recognizing the components model, make, and part numbers. Usually, they are written in very small sizes that are difficult to read with the naked eye.</li>
+<li>Vise Stand:<br/>
+Useful to hold PCB while soldering or desoldering components. or while inspecting PCB</li>
+</ol>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/01-fig1.png" alt="Fig. 1" loading="lazy"></p>
+<h2><span class="ez-toc-section" id="Basic_knowledge_of_electronics"></span>Basic knowledge of electronics:<span class="ez-toc-section-end"></span></h2>
+<p>Basic Electronics is one of the most important things to understand if you want to get into hardware hacking. you will need to understand what is happening in the device and how any given component can be exploited. So here we will look at some basic electronic components and the purpose of using them in circuits.</p>
+<ol>
+<li>Resister: It adds resistance between two components. It is measured in ohms.</li>
+<li>Capacitor: It charges and discharges in specific Interval of time and used to stabilize the power supply in Circuit. It is measured in farad.</li>
+<li>Inductors: They are used for filtering and smoothing high-frequency noise in the circuit using electromagnetic discharge. It is measured in Henry.</li>
+<li>IC: Integrated Circuits is a set of electronic circuits on small pieces of silicon.</li>
+<li>LED: Light Emitting Diode.</li>
+<li>EEPROM (Electrically Erasable Programmable Read-Only Memory): Embedded devices use these as a means of storage.</li>
+<li>Crystals: These oscillate at a given frequency, similar to a timer.</li>
+<li>Transformers: They are used to convert voltage levels. Mostly used for converting AC mains to DC supply with some extra circuitry.</li>
+<li>Diodes: Used to restrict current flow in one direction.</li>
+<li>Relay: It is a switch that controls (open and close) circuits electromechanically.</li>
+<li>Microcontroller/Microprocessor: It is a tiny little computer on a single metal-oxide-semiconductor (MOS) integrated circuit (IC) chip.</li>
+<li>SoC (System on Chip): They can be just a Processor or Processor + memory + peripherals.</li>
+<li>Transister: It is used to amplify and switch the signals and electrical power.</li>
+<li>Battery: It converts chemical energy into electrical energy.</li>
+<li>Motor: It converts electrical energy into mechanical energy.</li>
+<li>Switch: It interrupts the current.</li>
+<li>PCB: Printed circuit board (PCB) is a non-conductive material with conductive lines printed or etched.</li>
+</ol>
+<h2><span class="ez-toc-section" id="Different_types_of_packages_of_components"></span>Different types of packages of components:<span class="ez-toc-section-end"></span></h2>
+<p>The packages are divided into two types based on the how the mounted on a Printed circuit board(PCB).</p>
+<h3><span class="ez-toc-section" id="Through-hole_mount_package"></span>Through-hole mount package:<span class="ez-toc-section-end"></span></h3>
+<p>This type of component is designed in such a way that the pins of the component are inserted in the PCB and another side of the PCB pin can be solderable. These types of components are bigger than surface-mount packages. These components are cheaper as compared to SMD components. See the different types of Through-hole gull-wing components below the photo.</p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/02-fig2.png" alt="Fig. 2" loading="lazy"></p>
+<h3><span class="ez-toc-section" id="Surface_Mount_Package"></span>Surface Mount Package:<span class="ez-toc-section-end"></span></h3>
+<p>The surface-mount package component mounts directly on the PCB surface. This type of component takes minimum size and takes less time to assemble but it also increases the chances of defects. Below are the type of SMD package components</p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/03-fig3.png" alt="Fig. 3" loading="lazy"></p>
+<h3><span class="ez-toc-section" id="Types_of_SMD_components"></span>Types of SMD components:<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li>Small Outline L-leaded Packages (SOP) This type has gull-wing type leads that come out from the body in the L shape and can be mounted directly on the PCB</li>
+<li>Quad flat L-shape packages (QFP) This is the same to SOP only difference is that pins come out from 4 direction instead of 2 and can be mounted directly on the PCB.</li>
+<li>Ball Grid Array(BGA) These types of packages have a solder ball array on the backside of Component.</li>
+</ul>
+<h2><span class="ez-toc-section" id="Printed_Circuit_Board_PCB"></span>Printed Circuit Board (PCB)<span class="ez-toc-section-end"></span></h2>
+<p>Now we have a good understanding of electronic components and its different packages. So what next?<br/>
+Here we will discuss PCB, Printed circuit board (PCB) is a nonconductive material with conductive lines printed or etched. Electronic components mounted on the PCB board such as Transisters, resisters, capacitors, integrated circuits(ICs) and the traces connect the components to form a working circuit. PCBs are most commonly made of fiberglass, composite epoxy, or other composite material. PCBs are made up of multiple layers. Even a simple single sided (one layer) board is made up of a conductive metal layer and a substrate layer composited together. As the complexity of the PCB increases, so will the amount of layers within it.</p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/04-fig4.png" alt="Fig. 4" loading="lazy"></p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/05-fig5.png" alt="Fig. 5" loading="lazy"></p>
+<p>There are a lot of software tools available for designing a PCB like Kicad, Eagle, Orcad. We use Kicad for PCB design. It&#8217;s easy to use and has the feature to view PCB in 3d.</p>
+<p>PCB gives us a lot of information like different components, debug ports, test pads, etc. used. It helps researchers create a threat model/mind map of attack scenarios for the device.</p>
+<h2><span class="ez-toc-section" id="FCC_ID"></span>FCC ID:<span class="ez-toc-section-end"></span></h2>
+<p>An FCC ID is a unique identifier assigned to hardware products registered with the United States Federal Communications Commission (Hence, the name FCC ID). Most of the smart devices have an FCC ID which will give you a lot of details about the device like internal photos of the device, operating frequency, etc. This information is crucial for identifying the components as well as understanding the RF technology used in the device. You can search for the details of the devices by their FCC IDs on <a href="https://www.fcc.gov/" target="_blank" rel="noopener noreferrer">fcc.gov</a>.</p>
+<p>Let’s search for the details of an Edimax Camera device for example. It’s FCC ID is NDD9530401309. As you can see we get a lot of interesting device-related information.</p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/06-fig6.png" alt="Fig. 6" loading="lazy"></p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/07-fig7.png" alt="Fig. 7" loading="lazy"></p>
+<h2><span class="ez-toc-section" id="Disassembly"></span>Disassembly:<span class="ez-toc-section-end"></span></h2>
+<p>Depending on the device that has been put together we have to use appropriate tools to take apart all different parts. We also recommend that you have a good screwdriver toolkit for the entire hardware assessment process as varying devices will have different kinds of screws used in them. So, here we will perform hardware recon on the ASUS RT-N10E wifi router. we will disassemble the router to access the Printed circuit board. There are 4 screws on the backside of the device that should be removed, then the plastic enclosure can pull apart.</p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/08-fig24.png" alt="Fig. 24" loading="lazy"></p>
+<h3><span class="ez-toc-section" id="PCB_Board_Analysis"></span>PCB Board Analysis<span class="ez-toc-section-end"></span></h3>
+<p>This is a very simple board with very few components and a header for debugging. More complicated devices will have many different components, multiple processors, CLPDs and/or FPGAs, multiple flash memories for different firmware and settings, cryptography co-processors, and various debugging ports and interfaces. In this PCB board, there are 4 ICs that we highlighted in the red box and some pinouts(headers). we need to identify what the ICs are and what are the pinouts and why they are important,</p>
+<ol>
+<li>WINBOND</li>
+<li>BROADCOM</li>
+<li>Fiti power</li>
+<li>Macronix</li>
+<li>Pinouts (Header)</li>
+</ol>
+<h3><span class="ez-toc-section" id="Chip_Analysis"></span>Chip Analysis<span class="ez-toc-section-end"></span></h3>
+<p>Let’s take a closer look at the ICs and see what we can unearth.</p>
+<h4><span class="ez-toc-section" id="1_WINBOND"></span>1. WINBOND:<span class="ez-toc-section-end"></span></h4>
+<ul>
+<li>Here we can see clearly what is written on the IC.</li>
+<li>Winbond is the manufacturer and W9812G6KH-6 IS the Part number of the IC.</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/09-fig8.png" alt="Fig. 8" loading="lazy"></p>
+<ul>
+<li>let&#8217;s google the part number and download the datasheet. <a href="https://www.winbond.com/resource-files/da00-w9812g6khc1.pdf" target="_blank" rel="noopener noreferrer">Datasheet</a></li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/10-fig9.png" alt="Fig. 9" loading="lazy"></p>
+<p>From the datasheet, we get to know that W9812G6KH is a high speed synchronous dynamic random access memory. We will get more information from the datasheet like memory size, clock frequency pin diagram power supply, packages.</p>
+<h4><span class="ez-toc-section" id="2_BROADCOM"></span>2. BROADCOM:<span class="ez-toc-section-end"></span></h4>
+<ul>
+<li>The part number of the IC is BCM5356 KFBG.</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/11-fig10.png" alt="Fig. 10" loading="lazy"></p>
+<ul>
+<li>Let’s google the part number <a href="https://www.broadcom.com/products/wireless/wireless-lan-infrastructure/bcm5356x" target="_blank" rel="noopener noreferrer">Datasheet</a></li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/12-fig11.png" alt="Fig. 11" loading="lazy"></p>
+<ul>
+<li>BCM5356 is a Baseband Micro-processor with 2.4 GHz radio transceiver. For more information about this chip check given link.</li>
+</ul>
+<h4><span class="ez-toc-section" id="3_FR9886"></span>3. FR9886<span class="ez-toc-section-end"></span></h4>
+<ul>
+<li>FR9886 is manufactured by fitipower integrated technology</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/13-fig12.png" alt="Fig. 12" loading="lazy"></p>
+<ul>
+<li>Let’s google the part number <a href="https://datasheetspdf.com/pdf-file/736287/fitipowerintegratedtechnology/FR9886/1" target="_blank" rel="noopener noreferrer">Datasheet</a></li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/14-fig13.png" alt="Fig. 13" loading="lazy"></p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/15-fig14.png" alt="Fig. 14" loading="lazy"></p>
+<ul>
+<li>FR9886 is a synchronous step-down DC/DC convertor</li>
+<li>This is the typical schematic diagram of fr9886 step down dc-dc convertor</li>
+<li>The input range is in between 4.5V to 23v DC and we will get the fixed output that is 1.25V</li>
+</ul>
+<h4><span class="ez-toc-section" id="4_MXIC"></span>4. MXIC<span class="ez-toc-section-end"></span></h4>
+<ul>
+<li>The IC is manufactured by Macronix.</li>
+<li>The part number is 25l3206e.</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/16-fig15.png" alt="Fig. 15" loading="lazy"></p>
+<ul>
+<li>Let&#8217;s download the datasheet and we know what this part is. <a href="https://datasheetspdf.com/pdf-file/738545/Macronix/25L3206E/1" target="_blank" rel="noopener noreferrer">Datasheet</a></li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/17-fig16.png" alt="Fig. 16" loading="lazy"></p>
+<ul>
+<li>This IC is an 8-Mb serial flash.</li>
+<li>This chip may store Linux based firmware for the target device.</li>
+<li>Pin Identification: This IC comes in different packages as shown below. In our case, the ic package is 8-LAND WSON (6*5MM).</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/18-fig17.png" alt="Fig. 17" loading="lazy"></p>
+<ul>
+<li>Pin description Here is the pin description taken from the datasheet. It is useful for making a connection with the hardware tool for reading and writing the firmware.</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/19-fig18.png" alt="Fig. 18" loading="lazy"></p>
+<h3><span class="ez-toc-section" id="Serial_Flash_Recon"></span>Serial Flash Recon<span class="ez-toc-section-end"></span></h3>
+<p>Out of the four components identified, let&#8217;s look at the serial flash and how to extract data from the chip.</p>
+<ul>
+<li>Remove serial flash using soldering iron or hot air station from the router PCB.</li>
+<li>While desoldering DO NOT heat it too much as it may damage the chip</li>
+<li>We need a PCB adapter for soldering removed ICs as we can see in the image below.</li>
+<li>Be careful when soldering the IC, check the round notch that is PIN 1.</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/20-fig19.png" alt="Fig. 19" loading="lazy"></p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/21-fig20.png" alt="Fig. 20" loading="lazy"></p>
+<h4><span class="ez-toc-section" id="Interfacing_IC_with_our_computer"></span>Interfacing IC with our computer<span class="ez-toc-section-end"></span></h4>
+<p>To read or write the IC we need can use commercial or open source software. However, we need to interface the IC with our PC for the software to be able to communicate with the IC. We can use EXPLIoT-Nano (<a href="https://expliot.io/products/expliot-nano" rel="nofollow" target="_blank" rel="noopener noreferrer">https://expliot.io/products/expliot-nano</a>) or any other hardware connector that speaks SPI protocol for reading and writing firmware from Serial flash.</p>
+<ul>
+<li>Expliot-Nano is a compact hacker-friendly multi-purpose, multi-protocol hardware tool mainly used to debug and program microcontrollers/processors and flash chips.</li>
+<li>Expliot-Nano can be configured to support hardware protocols including, UART, I2C, SPI, ARM SWD, and JTAG. Even though it runs on 3.3V, all I/O pins are 5V tolerant.</li>
+<li>After soldering the IC on the PCB adapter make the connection properly as shown below.</li>
+<li>Now you can extract the data (firmware in our case) and further analyze the information in the firmware. we will see in details in upcoming SPI blog.</li>
+</ul>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/22-fig21.png" alt="Fig. 21" loading="lazy"></p>
+<p><img src="../assets/img/posts/introduction-to-hardware-recon/23-fig22.png" alt="Fig. 22" loading="lazy"></p>
+<h4><span class="ez-toc-section" id="5_Pinouts_headers"></span>5. Pinouts (headers)<span class="ez-toc-section-end"></span></h4>
+<p>Device manufacturers need a way to program the device with their firmware, so they generally use debug headers or test points to either debug or flashing firmware or recovering bricked devices.. As we have seen in this router, a PCB pin header has many pin headers, it&#8217;s very important to know about what these headers contain. it may be a UART port, JTAG, SWD, anything who can directly talk with the main chip, rarely these pin headers are labelled. In the next blog series we will see what are the different debug ports , how to identify debug ports, different methods of identifying debug ports and its use cases.</p>
+<h2><span class="ez-toc-section" id="Conclusion"></span>Conclusion:<span class="ez-toc-section-end"></span></h2>
+<p>We hope this blog post gives you an overview of the basics of hardware recon, how PCB analysis, component identification, its datasheets give you useful information to perform hardware assessment. This is a very basic overview of what you can and should do. In later blog posts, we will cover more details of analysing the different microcontrollers, memory chips, and hardware protocols commonly used in devices.</p>
+<p>Continue to the next part &#8211; IoT Security-Part 14 (Introduction To And Identification Of Hardware Debug Ports)</p>
+</div>
+    </div>
+    <div class="article-archive-note">Originally published by Shakir Zari on Payatu (archived from the September/October 2023 Wayback Machine snapshot after the original URL went offline). Hosted locally on sha256.in.</div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>

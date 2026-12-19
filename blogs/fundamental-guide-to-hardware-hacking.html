@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Fundamental Guide to Hardware Hacking — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../blog.html">&larr; Back to Blog</a>
+  <article class="article-card">
+    <h2 class="article-title">A Fundamental Guide to Hardware Hacking</h2>
+    <p class="article-subtitle">From tools to techniques — this guide walks you through the essentials of hardware security testing and vulnerability research.</p>
+    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Published: July 4, 2022</span><span>·</span><span>Blog</span></div>
+    <img class="article-hero" src="../assets/img/posts/fundamental-guide-to-hardware-hacking/00-hero.jpg" alt="A Fundamental Guide to Hardware Hacking">
+    <div class="article-content">
+<p><strong></strong><strong> </strong><strong>Introduction: Hardware Hacking</strong></p>
+<p>In a gist, hardware hacking generally means the alteration of a piece of existing hardware to utilize it in a way that was not proposed. The aim is to extract information, hack network functions, take over control of the concerned hardware, or cause it to misbehave or malfunction.</p>
+<p>With an increase in the number of IoT products, hardware hacking has become more prominent than ever. This paves the way for ethical hardware security assessments to come into the fray to increase data and network security.</p>
+<p>In this blog, we will be going through a brief introduction of hardware hacking, its growing importance, the must-know terminologies, different tools, as well as attack surfaces. We will also show you what you’ll need to set up your own lab.</p>
+<p><strong>Importance of Hardware Hacking:</strong></p>
+<p>The applications and benefits of Hardware Hacking are numerous. However, its main application in ethical hacking is to uncover the loopholes in order to harden access points. A few important applications of hardware hacking are:</p>
+<ul>
+<li>Ability to perform digital forensics to recover partially lost data</li>
+<li>Test out system security</li>
+<li>Recuperation of private information that is lost data, particularly In certain circumstances where you lost your accreditations like username or secret phrase.</li>
+<li>Performing inclined testing to empower your network security or PC credential security.</li>
+<li>To ensure that on-board components like debug ports, inter-chip communication, and side-channel leakages by the SoCs do not give away any critical information.</li>
+<li>To make sure that certain standard practices, policies, and security frameworks are taken into consideration during the development of the product by the dev teams.</li>
+</ul>
+<p><strong>Common Methods of Hardware Hacking:</strong></p>
+<p>There are 3 basic methods(source) of attacking a hardware target. Depending upon the type of hardware, one can choose any approach. Each particular hack requires a distinct angle of attack.</p>
+<p><strong>Method 1: Part/Component replacement</strong></p>
+<p>This type of hacking is usually experimental. Results are achieved via trial and error, and it is often used in Circuit Bending.</p>
+<p><strong>Method 2: Analysing inter-component communication</strong></p>
+<p>One of the simplest methods of hardware hacking, you connect the logic analyzer to any test point on the circuit board. The logic analyzer will then proceed to record and translate any signals to be interpreted into something useful.</p>
+<p><strong>Method 3: </strong><strong>Closed or unassessable debug ports</strong></p>
+<p>In this method, the hacker tries to physically access the debug ports which are supposed to be inaccessible or closed. These ports include JTAG, SWD, and UART and can be accessed through disassembly of the hardware enclosure. It would help the hacker gain access to the low-level heart of a board or chip, giving visibility to things that network access typically can’t provide. One can also get complete low-level control of the system. Oftentimes, the attackers replace the original firmware with a rogue version. This attack can’t be conducted remotely.</p>
+<p><strong>Attack Surfaces:</strong></p>
+<p>Our bandit, <strong>Asmita</strong>, has comprehensively covered Hardware Attack surfaces in our E-book, “<strong><a href="https://expliot.io/products/hands-on-internet-of-things-hacking" target="_blank" rel="noopener noreferrer">Hands-on Internet of Things Hacking</a>”</strong>.</p>
+<p>Here is a gist of the same:</p>
+<p><strong>SPI- </strong>SPI is a synchronous serial communication interface. It was designed primarily to communicate (transfer data) between the components located on the same PCB (Printed Circuit Board).</p>
+<p><strong>I2C- </strong>I2C is a synchronous serial communication interface. It is primarily used for short-distance intra-board communication.</p>
+<p><strong>UART- </strong>UART interface is a hardware device (physical circuit in the controller or a standalone IC) used for asynchronous serial communication. It enables the translation of data between the serial and parallel interfaces using a shift register.</p>
+<p><strong>JTAG- </strong>JTAG boundary scan is a perfect solution to perform the testing and debugging of chips’ physical interconnection by limiting physical access to just a few signals. Today, JTAG is used for many other applications, including in-circuit debugging, giving access to directly communicate with the memory/registers within the chip without direct external access to the system address or the data bus, and for programming devices.</p>
+<p><strong>SWD- </strong>SWD (Serial Wire Debug) provides the debug port by reducing the pin count to just two, the bidirectional data signal (SWDIO), and a clock signal (SWCLK) sent by the host. It provides all the normal JTAG debug and test functionality (it does not provide the boundary scan feature as in JTAG).</p>
+<p><strong>SCA- </strong>Side-channel attacks (SCA) exploit the information leakages in the system. The leakages can be related to timing, power, electromagnetic signals, sound, light, etc. SCA is a non-invasive and passive attack, i.e., to perform this attack, we don’t need to remove the chips to get direct access to the device’s internal components or actively tamper any of its operations.</p>
+<p><strong>FI- </strong>Fault injection (FI) attack is a physical attack on the device to inject the fault in the system deliberately to change its intended behavior. It can bypass system security features, change system behavior to accomplish malicious intents, or extract the secret information, key, or even firmware by analyzing the erroneous outputs.</p>
+<p>If you’re looking for a product that can help you learn embedded Security and covers the mentioned attack surfaces from a DIY perspective, check out our <a href="https://expliot.io/collections/frontpage/products/iot-security-kit" target="_blank" rel="noopener noreferrer">IoT Security Learning Kit</a>. This kit includes everything that you need to learn UART, I2C, SPI, JTAG, ZigBee, BLE analysis. The Lab Manual, included in the Kit, provides guidance and step by step process of performing each lab.</p>
+<p><strong>Setting up your own hardware lab:</strong></p>
+<p>One needs the necessary tools to become a proficient hardware hacker. Hence, setting up your own lab is a crucial step towards achieving the same. We will go through everything you need to know and possess to become a skillful hardware hacker.</p>
+<p>To perform efficient hardware hacking, you first must gain a comprehensive understanding of the target. The first step before you get to attacking the target hardware is hardware recon. Recon helps in the identification of critical access points, susceptible endpoints, and loopholes.</p>
+<p>Our Bandit,<strong> Shakir,</strong> has provided great insight in our E-book, <strong><a href="https://expliot.io/products/hands-on-internet-of-things-hacking" target="_blank" rel="noopener noreferrer">Hands-on IoT Hacking</a></strong><strong>.</strong> Here is an excerpt from the e-book talking about the basic hardware tools required for initial hardware reconnaissance</p>
+<p><strong>Tools:</strong></p>
+<p>We will need some key pieces of physical equipment to perform hardware reconnaissance.</p>
+<ol>
+<li>Multimeter:<br> A multimeter is a very important tool for circuit probing. It will help us to test all the components and to measure resistance, voltage, and current level, and electric continuity between two points.</li>
+<li>A soldering iron, Solder, Flux, Tweezer, Soldering wick, Cutter, Wire stripper:<br> These are soldering tools, useful to add and remove the components from the PCB.</li>
+<li>Screwdriver set:<br> Necessary for disassembling the device. Nowadays, device disassembly is quite a tough job sometimes, manufacturers use tamper protection to prevent people from gaining access to internal components of the device.</li>
+<li>Jumper wires:<br> Useful to connect two devices electrically.</li>
+<li>Desoldering Pump/Hot Air Rework:<br> The Desoldering pump requires removing SMD components without destroying the PCB at a suitable temperature.</li>
+<li>Magnifying Glass:<br> Useful to see the components clearly and helps in recognizing the components model, make, and part numbers. Usually, they are written in very small sizes that are difficult to read with the naked eye.</li>
+<li>Vise Stand:<br> Useful to hold PCB while soldering or desoldering components. or while inspecting PCB.</li>
+</ol>
+<p><strong>Basic Terminologies:</strong></p>
+<p>It is critical to know about the basics of electrical components. Here is a summary of the same</p>
+<ol>
+<li>Resistor: It adds resistance between two components. It is measured in ohms.</li>
+<li>Capacitor: It charges and discharges in specific intervals of time and is used to stabilize the power supply in Circuit. It is measured in farad.</li>
+<li>Inductors: They are used for filtering and smoothing high-frequency noise in the circuit using electromagnetic discharge. It is measured in Henry.</li>
+<li>IC: Integrated Circuits are electronic circuits formed on a small piece of semiconducting material(usually silicon), which performs the same function as a larger circuit made from discrete components.</li>
+<li>LED: Light Emitting Diode.</li>
+<li>EEPROM (Electrically Erasable Programmable Read-Only Memory): Embedded devices use these as a means of storage.</li>
+<li>Crystals: These oscillate at a given frequency, similar to a timer.</li>
+<li>Transformers: They are used to convert voltage levels. Mostly used for converting AC mains to DC supply with some extra circuitry.</li>
+<li>Diodes: Used to restrict current flow in one direction.</li>
+<li>Relay: It is a switch that controls (open and close) circuits electromechanically.</li>
+<li>Microcontroller/Microprocessor: It is a tiny little computer on a single metal-oxide-semiconductor (MOS) integrated circuit (IC) chip.</li>
+<li>SoC (System on Chip): They can be just a Processor or Processor + memory + peripherals.</li>
+<li>Transister: It is used to amplify and switch the signals and electrical power.</li>
+<li>Battery: It converts chemical energy into electrical energy.</li>
+<li>Motor: It converts electrical energy into mechanical energy.</li>
+<li>Switch: It interrupts the current.</li>
+<li>PCB: Printed circuit board (PCB) is a non-conductive material with conductive lines printed or etched.</li>
+</ol>
+<p><strong>Conclusion:</strong></p>
+<p>This concludes the end of this blog. If you want further insight into Hardware Hacking, we would recommend checking out our newest product, the <strong>“Hands-on IoT Hacking E-book.”</strong> It compiles everything you need to know about hardware hacking in just over 20 chapters. (link)</p>
+<p> If you want to get your hands on the necessary tools, check out the <a href="https://expliot.io/collections/frontpage" target="_blank" rel="noopener noreferrer">EXPLIoT Store</a>, where you can find everything you need to take the first step towards becoming an expert at Hardware hacking.</p>
+<p> </p>
+<p><strong>References:</strong></p>
+<p><span><a href="https://www.educba.com/hardware-hacking/" target="_blank" rel="noopener noreferrer">https://www.educba.com/hardware-hacking/</a></span></p>
+<p><span><a href="https://www.helpnetsecurity.com/2019/12/19/hardware-hacks/" target="_blank" rel="noopener noreferrer">https://www.helpnetsecurity.com/2019/12/19/hardware-hacks/</a><a href="https://www.fireeye.com/blog/threat-research/2016/08/embedded_hardwareha.html" target="_blank" rel="noopener noreferrer">l</a></span></p>
+<p><span><a href="https://www.ethicalhacker.net/columns/sindermann/hardware-hacking-101-lesson-1/%5C" target="_blank" rel="noopener noreferrer">https://www.ethicalhacker.net/columns/sindermann/hardware-hacking-101-lesson-1/</a></span></p>
+<p> </p>
+<p><strong> </strong></p>
+    </div>
+    <div class="article-archive-note">Originally published at <a href="https://store.expliot.io/blogs/iot/a-fundamental-guide-to-hardware-hacking" target="_blank" rel="noopener noreferrer">https://store.expliot.io/blogs/iot/a-fundamental-guide-to-hardware-hacking</a>. Archived locally on sha256.in so this content remains accessible offline and independent of external links.</div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>

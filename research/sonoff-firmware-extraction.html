@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hacking Sonoff Smart Home IoT Device — Extract, Modify, Boot, Intercept, Clone! — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../research.html">&larr; Back to Research</a>
+  <article class="article-card">
+    <h2 class="article-title">Hacking Sonoff Smart Home IoT Device — Extract, Modify, Boot, Intercept, Clone!</h2>
+    <p class="article-subtitle">CVE-2024-7206 (Firmware Extraction &amp; Hardware SSL Pinning Bypass) &amp; CVE-2024-7205 (Secondary User Takeover)</p>
+    <div class="article-meta"><span>By <strong>Jerin Sunny &amp; Shakir Zari</strong></span><span>·</span><span>Published: January 3, 2025</span><span>·</span><span>Research</span></div>
+    
+    <div class="article-content">
+<p>In today’s interconnected world, smart home devices have become ubiquitous, but they also introduce unique security challenges. In this blog we explore the vulnerabilities identified during our security research on <code class="language-plaintext highlighter-rouge">Sonoff Smart Home IoT devices</code>, which earned CVE-2024-7205 and CVE-2024-7206.</p>
+
+<p>The blog covers the basics of the target device, and discusses the methodology used for assessing its security posture, overcoming integrity checks to successfully boot modified firmware and finally performing a Man-in-the-Middle attack.</p>
+
+<p>Previous research from <a href="https://www.bitdefender.com/en-gb/business/resource-library/cracking-the-sonoff---ewelink-platforms--hijacking-lights-and-ou" target="_blank" rel="noopener noreferrer">Bitdefender</a> uncovered cloud-based vulnerabilities on the same target. While our main objective was to uncover vulnerabilities in Sonoff Smart Home IoT devices, we specifically targeted the hardware and firmware.</p>
+
+<h1 id="target-description">Target Description</h1>
+
+<p>Sonoff has a wide range of smart home products, including smart switches, lights, gateways, sensors, etc.. The aim of our security research was to uncover vulnerabilities in Sonoff Wifi Devices. The target device selected for this security research was the <strong><a href="https://sonoff.tech/product/gateway-and-sensors/zbbridge/" target="_blank" rel="noopener noreferrer">Sonoff ZigBee Bridge (ZB Bridge)</a></strong> - one of the Sonoff Wifi devices. The Sonoff ZigBee Bridge connects to various sensors over ZigBee, accumulates the data and sends it to the cloud. The eWelink app is used to interact with the devices and access data over the cloud. 
+The <strong><a href="">eWelink App</a></strong> is used to pair the device over Bluetooth. The app provides other features, such as device sharing with a secondary user, where the secondary user can also interact with the device. <code class="language-plaintext highlighter-rouge">The paid version allows the primary user to restrict access to the secondary user.</code></p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/01-sonoff_overview.webp" alt="" loading="lazy"> 
+<figcaption>Sonoff ZB Bridge Overview </figcaption>
+</figure>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Target Product Versions:
+    Ewelink App version - 5.3.0
+    Firmware Version    - 1.3.0
+</code></pre></div></div>
+
+<h1 id="target-reconnaissance">Target Reconnaissance</h1>
+
+<p>As part of the initial recon, to gain more information about the hardware, we began with a physical teardown.
+Opening the device gave us our first look at its internal hardware, and allowed us to analyse the PCB and its components.</p>
+
+<div style="display: flex;">
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/02-teardown.webp" alt="" loading="lazy">
+        <figcaption>Hardware Teardown</figcaption>
+    </figure>
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/03-pcb.webp" alt="" loading="lazy">
+        <figcaption>Component Identification</figcaption>
+    </figure>
+</div>
+
+<p>The main components of interest to us are the following :</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>* CC2652 MCU 
+* ESP32 D0WD-V3
+* SPI Flash(ZB25VQ32)
+* Debug Port
+</code></pre></div></div>
+
+<p>The CC-based MCU is used for ZigBee communication, while the EPS32 based MCU serves as the brain of the device, managing all other smart home functionalities and the Wifi connectivity.</p>
+
+<h1 id="firmware-extraction">Firmware Extraction</h1>
+
+<p>Analyzing the firmware of an IoT device is a crucial step in security research, as it can reveal potential vulnerabilities, hardcoded secrets, and APIs that could be exploited. There are several methods to extract firmware such as Memory Chip Extraction, Firmware Update File, Debug Port etc.</p>
+
+<h2 id="debug-port-analysis">Debug port analysis</h2>
+
+<p>We decided to investigate the debug port on the target device to determine if the firmware could be extracted through it. Analyzing the PCB markings, it appeared to be a UART debug port. On connecting it with a USB to serial converter we get boot logs as shown in the figure below</p>
+
+<div style="display: flex;">
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/04-hardware_setup.webp" alt="" loading="lazy">
+        <figcaption>UART connection to PC</figcaption>
+    </figure>
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/05-boot_logs.webp" alt="" loading="lazy">
+        <figcaption>Boot Logs</figcaption>
+    </figure>
+</div>
+
+<h3 id="boot-mode">Boot Mode</h3>
+
+<p>On referring to the <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" target="_blank" rel="noopener noreferrer">ESP32 Datasheet</a>, we understand that the the chip allows configuring its boot parameters through Strapping pins, GPIO0 is one of the strapping pins which controls the boot mode. This pin is also present on the debug port. Using this pin, we switched the boot mode and got access to the download boot mode.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/06-download_boot_mode.webp" alt="" loading="lazy"> 
+<figcaption>ESP32 Download Boot Mode 
+ </figcaption>
+</figure>
+
+<p>Once the device is in download boot mode, we can utilize <a href="https://docs.espressif.com/projects/esptool/en/latest/esp32/esptool/index.html" target="_blank" rel="noopener noreferrer">Esptool</a>, a Python-based utility, to communicate with the device. <code class="language-plaintext highlighter-rouge">Esptool</code> allows us to interact with the ROM bootloader in Espressif SoCs, providing various capabilities such as:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>* Reading, writing, erasing, and verifying binary data stored in the flash memory.
+* Retrieving chip features and other related data, including the MAC address or flash chip ID.
+* Preparing binary executable images ready for flashing.
+</code></pre></div></div>
+
+<h1 id="firmware-analysis">Firmware Analysis</h1>
+<h3 id="esp32-partition-table">ESP32 Partition Table</h3>
+<p>To extract the full flash contents, we can use Esptool. However, let’s dive deep down into how external flash memory is mapped and used in  most of the Espressif SoCs. A single ESP32’s flash can contain multiple apps, as well as many different kinds of data (calibration data, filesystems, parameter storage, etc). For this reason a Partition Table is maintained within the flash.</p>
+
+<p>We first extracted the partition table from the target device. The partition table then can be analysed using <a href="https://github.com/espressif/esp-idf/blob/46acfdce/components/partition_table/gen_esp32part.py" target="_blank" rel="noopener noreferrer">gen_esp32part.py</a></p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/07-partition_table.webp" alt="" loading="lazy"> 
+<figcaption>Partition Table 
+ </figcaption>
+</figure>
+
+<p>The partition table entries include a name (label), type (app, data, or something else), subtype and the offset where the partition is loaded, as shown in figure above. The type field indicates the data type stored in each partition.</p>
+
+<p>Each of these partitions can be extracted separately and analyzed individually.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/08-nvs.webp" alt="" loading="lazy"> 
+<figcaption>WiFi SSID and password stored in plain text in NVS partition. 
+ </figcaption>
+</figure>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/09-strings_cert.webp" alt="" loading="lazy"> 
+<figcaption>Certificates within the Sonoff Device Firmware. 
+ </figcaption>
+</figure>
+
+<p>Our analysis of these partitions revealed the following:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>* The Application firmware is stored in in ota_0 and ota_1 partition. It also contains certificates for authenticating cloud communication.
+* The NVS partition contains the SSID and password of the Wi-Fi APs.
+* The Version partition contains the version information.
+* The Otadata, phy_init have other supporting data required for the device to function.
+</code></pre></div></div>
+
+<div class="admonition warning rounded">
+    <p class="admonition-title">Vulnerability</p>
+    <p>
+        CWE-1191: On-Chip Debug and Test Interface With Improper Access Control
+    </p>
+</div>
+
+<h1 id="firmware-modification">Firmware Modification</h1>
+
+<p>The partition of interest is the application firmware i.e ota_0 and ota_1 , which contains the core app code specific to this smart home device. This is where we expect to find the logic that controls the device’s features, communication protocols, and potentially, any hardcoded credentials or configurations.</p>
+
+<p>However, before we start dissecting the application firmware, it is crucial to determine whether we can modify the firmware and flash it back to the device. This step helps us verify if the device employs any firmware integrity checks, such as digital signatures or checksums, which are designed to prevent unauthorized firmware modifications.</p>
+
+<h2 id="secure-boot-analysis">Secure boot Analysis</h2>
+
+<p>Espressif SoCs feature a Secure Boot mechanism designed to ensure that only trusted firmware is executed on the device. These SoCs utilize eFuses to store system parameters and enable various security features. The ESP32 Technical Reference Manual provides details on the eFuses and the specific fuses responsible for each feature. We use the <code class="language-plaintext highlighter-rouge">espefuse.py</code> tool to inspect the device’s eFuse settings.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/10-secure_boot.webp" alt="" loading="lazy"> 
+<figcaption>ESP32 Secure Boot eFuse Values 
+ </figcaption>
+</figure>
+
+<blockquote>
+  <p>On analysing the eFuses the <strong>secure boot feature was found to be disabled</strong> on the target device as shown in the figure above.</p>
+</blockquote>
+
+<p>Since secure boot is disabled, the device should, in theory, allow modified firmware to be flashed and executed.</p>
+
+<p>So we decided to modify the  application firmware by making a small controlled change and flashing it back to the target device. However, after flashing the modified firmware, the device failed to boot. This hints at the presence of a mechanism that checks for software integrity.</p>
+
+<h2 id="bypassing-software-integrity-check">Bypassing Software Integrity Check</h2>
+<h3 id="esp32-application-image-format">ESP32 Application Image Format</h3>
+
+<p>ESP32 has a application image format that includes a footer with a single byte checksum and SHA256 hash. ESP32 uses this checksum and hash to verify the application partition.  We can use esptool to check if the checksum and hash is valid for the modified file.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/11-mod_invalid.webp" alt="" loading="lazy">
+<figcaption>Invalid hash for modified App Image
+ </figcaption>
+</figure>
+
+<p>Unless the checksum and hash is valid, the bootloader will panic on startup, and fail to run the modified app partition. Since secure boot is not enabled, this checksum and hash do not provide a strong security guarantee. So we can locate the checksum and hash and modify it.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/12-mod_valid.webp" alt="" loading="lazy">
+<figcaption>Replaced checksum and has for modified App Image
+ </figcaption>
+</figure>
+
+<p>Once the checksum and hash are replaced with valid values, we can flash the modified firmware back to the target device using esptool. This allowed us to successfully boot the modified firmware on the device.</p>
+
+<div class="admonition warning rounded">
+    <p class="admonition-title">Vulnerability</p>
+    <p>
+        CWE-1326: Missing Immutable Root of Trust in Hardware
+    </p>
+</div>
+
+<hr />
+<h1 id="further-exploitation-manipulating-device-cloud-communication">Further Exploitation: Manipulating Device-Cloud Communication</h1>
+<p>As explained above, Sonoff IoT devices communicate with the cloud to transfer device telemetry and perform various smart operations. Now that we have extracted and successfully boot the modified firmware, we can focus on analysing and manipulating the communication between the device and the cloud.</p>
+
+<p>For this purpose, we need to identify all the API endpoints the IoT device connects to and find any security tokens or keys used for device authentication with the cloud. This will allow us to clone the device as well as asses the security posture of this communication.  There are two approaches to accomplish our goals. The first method is to reverse engineer the entire firmware we extracted. The second method is to perform a MITM (Man-In-The-Middle) intercepting the device’s communication with the cloud and inspect the online traffic that goes in and out of it.   We opted for the second approach because if successful, it would provide a more complete understanding of the real time communication between the device and the cloud.</p>
+
+<h1 id="mitm-attack">MITM Attack</h1>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/13-mitm.png" alt="" loading="lazy">
+<figcaption>MITM Attack
+ </figcaption>
+</figure>
+
+<p>In Man-In-The-Middle (MITM) an attacker intercepts and potentially alters the communication between two parties without their knowledge. This allows the attacker to eavesdrop on the communication, steal sensitive information, or inject malicious data.</p>
+
+<h3 id="cloud-communication-analysis">Cloud Communication Analysis</h3>
+
+<p>Using wireshark we can analyze the WiFi Traffic. Using the device’s assigned IP, we can filter out the traffic particular to the device.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/14-initial_tls.webp" alt="" loading="lazy"> 
+<figcaption>Capturing Sonoff device traffic. 
+ </figcaption>
+</figure>
+
+<p>As shown in above wireshark log, the device first sends a DNS query to resolve the IP address for the domain name as-dispd.coolki.cc. After the IP is resolved the device uses this IP address to connect to the web server.  After that the device initiates a TLS/SSL connection to the web server.</p>
+
+<div class="admonition info rounded">
+    <p class="admonition-title">TLS/SSL</p>
+    <p>
+        TLS/SSL communication ensures secure data transmission by encrypting the data and verifying the identity of the communicating parties.
+    </p>
+</div>
+
+<p>Since the device uses TLS communication, unless there is a flaw in the TLS protocol implementation, the device communication to and from the cloud is encrypted and unreadable. To decrypt the communication, we need to set up a a MITM proxy server and route the device’s traffic through it.</p>
+
+<h3 id="using-burp-suite-as-a-proxy">Using Burp Suite as a Proxy</h3>
+
+<p>Assuming that our device uses HTTP to communicate, we use Burp Suite as the proxy to handle the device traffic. Burp Proxy can be used as web proxy to intercept, inspect, and modify traffic that passes in both directions. For Burp Suite to successfully intercept/decrypt the device traffic , we need to install Burp CA certificate on device.</p>
+
+<h3 id="replacing-ca-certificate-on-device">Replacing CA certificate on device</h3>
+
+<p>As mentioned above, we had extracted the firmware of the device. Our analysis of the firmware revealed that there are certificates embedded within ota_0 and ota_1 partitions.</p>
+
+<p>Next, we extracted the certificate from the firmware and analyzed it. The extracted certificate appears to be a Root CA certificate, used by the device to authenticate the cloud communication. For Burpsuite to successfully intercept the cloud communication we need to add Burp’s CA certificate in the firmware and then flash the modified firmware back to the device, following the steps described above.</p>
+
+<figure>
+    <img src="../assets/img/posts/sonoff-firmware-extraction/15-sonoff_root_ca.webp" alt="" loading="lazy">
+    <figcaption>Root CA within Device Firmware.</figcaption>
+</figure>
+
+<h1 id="achieving-successful-mitm-interception">Achieving Successful MITM Interception</h1>
+
+<p>With all the prerequisites in place, we are now able to successfully perform the MITM attack and intercept the traffic between the IoT device and the cloud server. The Burp Suite proxy is able to intercept and forward all traffic from the IoT device to the cloud server, as well as forward the server’s response back to the device.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/16-burp_data.webp" alt="" loading="lazy"> 
+<figcaption>Successfully Proxying device data through Burpsuite.</figcaption>
+</figure>
+
+<p>Now that we have the capability to monitor the traffic, we can begin analyzing the communication. It was observed that the device primarily utilizes websockets to transmit sensor data and receive data from the cloud server. We were able to identify various API endpoints and JSON payloads that the device uses to communicate with the cloud.
+Analyzing the intercepted traffic, we can see the actual payload data transmitted from the device to the cloud server, including sensor data and other information.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/17-ds_1.webp" alt="" loading="lazy"> 
+<figcaption>Device using websockets to transmit sensor data to cloud.</figcaption>
+</figure>
+
+<div style="display: flex;">
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/18-ds_2.webp" alt="" loading="lazy">
+        <figcaption>JSON Payload for Door Sensor.</figcaption>
+    </figure>
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/19-tmp_1.webp" alt="" loading="lazy">
+        <figcaption>JSON Payload for Temperature Sensor.</figcaption>
+    </figure>
+</div>
+
+<p>Now that we have identified the payload data, we can modify it and send false data to the cloud server.</p>
+
+<div style="display: flex;">
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/20-door_sensor_1.webp" alt="" loading="lazy">
+        <figcaption>Sending manipulated data using Burpsuite</figcaption>
+    </figure>
+    <figure>
+        <img src="../assets/img/posts/sonoff-firmware-extraction/21-door_sensor_2.webp" alt="" loading="lazy">
+        <figcaption>Sending manipulated data using Burpsuite</figcaption>
+    </figure>
+</div>
+
+<h2 id="cloning-the-device">Cloning the device</h2>
+<p>Now we further analyzed the communication for authentication information such as authentication tokens or device keys, which the device uses to authenticate itself to the cloud. 
+We found that the important parameters used to identify and authenticate the device were - device ID , chip ID and the device key. With the parameters obtained , we can now perform authenticated requests to the cloud server as the device and act as the IoT Device remotely, thus sucessfully cloning the device.</p>
+
+<video class="center" width="80%" autoplay="" loop="" muted="">
+  
+</video>
+
+<p>We also observed that the cloud server does not check whether the device is already connected. Once the attacker obtains these parameters, they can initiate a connection to the cloud server as the device. In such cases, the cloud server drops the existing legitimate connection, making the device unavailable to the existing user.</p>
+
+<p>We also found that these authentication parameters were exposed by the device and mobile app through various other means, such as unsecured phone logs, Bluetooth pairing information and secondary users homepage. An attacker with knowledge of the API endpoints and payloads could act as the device without necessarily extracting the firmware.</p>
+
+<hr />
+<h2 id="cve-2024-7205--secondary-user-taking-over-shared-devices-as-primary-user">CVE-2024-7205 : Secondary user taking over shared devices as primary user</h2>
+<p>Now that we have deciphered the whole device to cloud communication. We decided to analyse the mobile app for vulnerabilities.</p>
+
+<p>When a user registers a new device with their account, the smartphone app initiates an API request to the add endpoint, including parameters like the unique device ID and a digest. Decompiling the app revealed that this digest is calculated using both the device key and a secret device key.</p>
+
+<p>We observed that on shared devices, the device key was leaked through the homepage endpoint. When a secondary user accesses their shared home, the mobile app makes an API request to the homepage endpoint, which then leaks this information.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/22-before_takeover.webp" alt="" loading="lazy"> 
+<figcaption>Primary user sharing device to other user.</figcaption>
+</figure>
+
+<p>Interestingly, the server only checks the “authorization bearer” token from login, but doesn’t verify if the device is already registered to another account. This means the secondary user or attacker can send a request to the add endpoint with the shared device ID and digest. The server then gives control of the device to the new user, disconnecting the original owner. As a result, the secondary user effectively takes over the primary ownership of the device.</p>
+
+<figure>
+<img src="../assets/img/posts/sonoff-firmware-extraction/22-before_takeover.webp" alt="" loading="lazy"> 
+<figcaption>Secondary user taking over shared devices as the primary user.</figcaption>
+</figure>
+
+<h1 id="conclusion">Conclusion</h1>
+<p>This blog post details the security research conducted on the Sonoff Smart Home IoT device. The key findings are summarized below:</p>
+
+<ul>
+  <li>Firmware extraction was successfully performed via the UART debug port.</li>
+  <li>The partition table of the device’s flash memory was examined to understand the organization and storage of the application image and other critical data.</li>
+  <li>Modified firmware was flashed back to the device, bypassing integrity checks.</li>
+  <li>Device-cloud communication was intercepted using MITM, successfully identifying the API endpoints the device communicates with and the security tokens used for authentication.</li>
+  <li>A cloud-based vulnerability was identified, allowing unauthorized primary ownership transfer of shared devices due to insecure API design and insufficient server-side validation.</li>
+</ul>
+
+<h1 id="disclosure-timeline">Disclosure Timeline</h1>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1st Feb 2024  - Started research on Sonoff Devices.
+26th Mar 2024 - Coolkit added as CNA Authority.
+27th Mar 2024 - Reported Vulnerabilities to Coolkit.
+30th Mar 2024 - Response by Coolkit Security Team.
+9th Apr 2024  - Discussion on the vulnerabilities reported.
+7th May 2024  - Detailed report with all the necessary info submitted to Coolkit Team.
+16th May 2024 - Few of the vulnerabilities accepted by Coolkit Team.
+31st Jul 2024 - Coolkit CNA to assign two CVEs.
+8th Oct 2024  - CVEs and Security Advisory published.
+</code></pre></div></div>
+
+<h1 id="further-references">Further References</h1>
+
+<p>CVE Record (CVE-2024-7206) - <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-7206" target="_blank" rel="noopener noreferrer">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-7206</a></p>
+
+<p>CVE Record (CVE-2024-7205) - <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-7205" target="_blank" rel="noopener noreferrer">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2024-7205</a></p>
+
+<p>eWeLink Security Advisory - <a href="https://ewelink.cc/security-advisory-firmware-extraction-and-hardware-ssl-pinning-bypass/" target="_blank" rel="noopener noreferrer">https://ewelink.cc/security-advisory-firmware-extraction-and-hardware-ssl-pinning-bypass/</a></p>
+
+<p>eWeLink Security Advisory - <a href="https://ewelink.cc/security-advisory-240730/" target="_blank" rel="noopener noreferrer">https://ewelink.cc/security-advisory-240730/</a></p>
+
+<hr />
+    </div>
+    <div class="article-archive-note">Originally published at <a href="https://jerinsunny.github.io/blogs/iotsecurity/2025/01/03/sonoff-firmware-extraction.html" target="_blank" rel="noopener noreferrer">https://jerinsunny.github.io/blogs/iotsecurity/2025/01/03/sonoff-firmware-extraction.html</a>. Archived locally on sha256.in so this content remains accessible offline and independent of external links.</div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IoT Security — Part 14: Introduction to &amp; Identification of Hardware Debug Ports — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../blog.html">&larr; Back to Blog</a>
+  <article class="article-card">
+    <h2 class="article-title">IoT Security — Part 14: Introduction to &amp; Identification of Hardware Debug Ports</h2>
+    <p class="article-subtitle">Learn how to identify UART, JTAG, SPI, and SWD interfaces on embedded boards — a crucial skill for firmware extraction and hardware exploitation.</p>
+    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Published: January 25, 2023</span><span>·</span><span>Blog</span></div>
+    
+    <div class="article-content">
+<div>
+<p>This blog is part of the IoT Security series where we discuss the basic concepts pertaining to the IoT/IIoT eco-system and its security. If you have not gone through the previous blogs in the series, I would urge you to go through those first. In case you are only interested in the Hardware debug ports, feel free to continue.</p><div id="ez-toc-container" class="ez-toc-v2_0_55 counter-hierarchy ez-toc-counter ez-toc-grey ez-toc-container-direction">
+<div class="ez-toc-title-container">
+<p class="ez-toc-title ">Table of Contents</p>
+<span class="ez-toc-title-toggle"><a href="#" class="ez-toc-pull-right ez-toc-btn ez-toc-btn-xs ez-toc-btn-default ez-toc-toggle" role="button"><label for="item-65139933821d5"><span class><span>Toggle</span><span class="ez-toc-icon-toggle-span"></span></span></label><input type="checkbox" id="item-65139933821d5"></a></span></div>
+<nav><ul class="ez-toc-list ez-toc-list-level-1 "><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-1" href="#Why_do_PCBs_have_to_Debug_Ports" title="Why do PCBs have to Debug Ports?">Why do PCBs have to Debug Ports?</a><ul class="ez-toc-list-level-3"><li class="ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-2" href="#Bus_Auditor" title="Bus Auditor:">Bus Auditor:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-3" href="#Features" title="Features :">Features :</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-4" href="#DIVA" title="DIVA:">DIVA:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-5" href="#JTAG_Joint_Test_Action_Group" title="JTAG (Joint Test Action Group):">JTAG (Joint Test Action Group):</a></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-6" href="#Identify_JTAG_Port_on_DIVA" title="Identify JTAG Port on DIVA:">Identify JTAG Port on DIVA:</a><ul class="ez-toc-list-level-3"><li class="ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-7" href="#Bus_Auditor_Result" title="Bus Auditor Result :">Bus Auditor Result :</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-8" href="#SWD_Serial_Wire_Debugger" title="SWD (Serial Wire Debugger):">SWD (Serial Wire Debugger):</a><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-9" href="#Identify_SWD_Port_on_DIVA" title="Identify SWD Port on DIVA:">Identify SWD Port on DIVA:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-10" href="#Bus_Auditor_Result-2" title="Bus Auditor Result :">Bus Auditor Result :</a></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-11" href="#I2CInter-Integrated_Circuit" title="I2C(Inter-Integrated Circuit):">I2C(Inter-Integrated Circuit):</a></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-12" href="#Identify_i2c_on_Diva_Board" title="Identify i2c on Diva Board">Identify i2c on Diva Board</a><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-13" href="#Bus_Auditor_Result-3" title="Bus Auditor Result :">Bus Auditor Result :</a></li></ul></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-2"><a class="ez-toc-link ez-toc-heading-14" href="#UART_Universal_Asynchronous_Receiver-transmitter" title="UART (Universal Asynchronous Receiver-transmitter):">UART (Universal Asynchronous Receiver-transmitter):</a><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><ul class="ez-toc-list-level-4"><li class="ez-toc-heading-level-4"><a class="ez-toc-link ez-toc-heading-15" href="#Identify_UART_on_DIVA" title="Identify UART on DIVA:">Identify UART on DIVA:</a></li></ul></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-16" href="#Bus_Auditor_Result-4" title="Bus Auditor Result:">Bus Auditor Result:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-17" href="#Bus_Auditor-2" title="Bus Auditor:">Bus Auditor:</a></li><li class="ez-toc-page-1 ez-toc-heading-level-3"><a class="ez-toc-link ez-toc-heading-18" href="#Conclusion" title="Conclusion :">Conclusion :</a></li></ul></li></ul></nav></div>
+<p>IoT Security &#8211; Part 1 (101 &#8211; IoT Introduction And Architecture)</p>
+<p>IoT Security <a href="https://payatu.com/blog/shakir/iot-security-part-13-(introduction-to-hardware-recon)" target="_blank" rel="noopener noreferrer">&#8211; Part 13 (Introduction To Hardware Recon)</a></p>
+<p>In the previous blog, we discussed how to perform reconnaissance on hardware. In this blog, we will discuss hardware debug ports, what are the different debug ports, and how to find debug ports using different methods.</p>
+<p>Finding the hardware debug port process consists of several steps like looking at the various test pads, pinouts and headers. Rarely these pins are labeled on PCB so we have to identify pins manually. Information from the microcontroller datasheet about pins and simple continuity check using a multimeter is good enough for IC packages like DIP/TSOP, TQFP, but for packages like QFN, BGA, etc. where pins are not accessible on PCB it is difficult to identify manually.</p>
+<p>For such cases where continuity check is not possible, tools like Bus Auditor or Jtagulator come very handy. Once JTAG/SWD, UART, I2C pins are identified on PCB, access to the microcontroller, firmware extraction, root shell access is possible.</p>
+<h2><span class="ez-toc-section" id="Why_do_PCBs_have_to_Debug_Ports"></span>Why do PCBs have to Debug Ports?<span class="ez-toc-section-end"></span></h2>
+<p>The hardware debug ports can directly talk to the microcontroller. JTAG/SWD port are used during development to download, debug firmware source code, recover bricked hardware, perform boundary-scan. A boundary scan is a method for testing interconnections on a printed circuit board (PCB). It&#8217;s the easiest way to troubleshoot the device. On the other hand, UART ports are typically used to access the device via a console for debugging the application running on the hardware. In this blog post, we are going to find UART, JTAG/SWD, I2C on <a href="https://payatu.com/blog/Aseem-Jakhar/damn-insecure-and-vulnerable-app" target="_blank" rel="noopener noreferrer">DIVA</a> Board using Bus Auditor.</p>
+<h3><span class="ez-toc-section" id="Bus_Auditor"></span>Bus Auditor:<span class="ez-toc-section-end"></span></h3>
+<p><a href="https://expliot.io/products/bus-auditor-pre-order" target="_blank" rel="noopener noreferrer">Bus Auditor</a> is a compact multi-protocol tool used to scan and identify debug ports and communication interfaces exposed on any hardware board, it can brute force several hardware protocols including JTAG, Arm SWD, UART, I2C.<br/>This device has 16 independent channels, to connect to the header pins on the target PCB. The inbuilt USB port is used for interfacing with <a href="https://gitlab.com/expliot_framework/expliot" target="_blank" rel="noopener noreferrer">EXPLIoT framework</a> running on the pc.</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/01-fig1.jpg" alt="Fig. 1" loading="lazy"></p>
+</p>
+<p><center>Fig 1. Bus Auditor</center></p>
+<h3><span class="ez-toc-section" id="Features"></span>Features :<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li>USB 2.0 high-speed interface.</li>
+<li>IEEE 1149.1 JTAG, and arm SWD support.</li>
+<li>UART RX, TX pins and Baud rate detection.</li>
+<li>i2c pin and i2c address detection.</li>
+<li>Adjustable target voltage level 1.2V-3.3V.</li>
+<li>16 I/O channels with level transition and input protection.</li>
+</ul>
+<p>So, let&#8217;s have a look at the types of debug ports and identify it using Bus Auditor.</p>
+<p>Note:<br/>16 IO channels are labeled as CH0 to CH15 for easy identification.</p>
+<h3><span class="ez-toc-section" id="DIVA"></span>DIVA:<span class="ez-toc-section-end"></span></h3>
+<p>DIVA (Damn Insecure and Vulnerable application) <a href="https://expliot.io/products/diva-iot-board" target="_blank" rel="noopener noreferrer">IoT Board </a>is one of the EXPLIoT products. DIVA Board is a connected IoT device and a vulnerable target board designed to teach the basics of IoT security.</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/02-fig2.jpg" alt="Fig. 2" loading="lazy"></p>
+</p>
+<p><center>Fig 2. DIVA</center></p>
+<p>The board provides a standard JTAG debug interface as well as an SWD interface that can be used as a debug port for firmware debugging and a UART port for a custom console for debug messages on the terminal.<br/>There are 3 breakout headers on the DIVA board and we will scan the breakouts and we will find the debug ports.</p>
+</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/03-fig3.jpg" alt="Fig. 3" loading="lazy"></p>
+</p>
+<p><center>Fig 3. DIVA Board Layout</center></p>
+<p>We can see the DIVA board layout in the photo with all peripherals and breakouts marked.<br/>we will identify JTAG/SWD, UART, I2C ports on breakout1, breakout2, and breakout3.=</p>
+</p>
+<a href="https://training.expliot.io/p/hardware-hacking-101?utm_source=Blogs&utm_medium=banner&utm_campaign=hardware_hacking&utm_content=banner" target="_blank" rel="noopener noreferrer"><img src="../assets/img/posts/hardware-debug-ports/04-MicrosoftTeams-image-2023-05-08T222944.638.png" alt="" loading="lazy"></a>
+<h3><span class="ez-toc-section" id="JTAG_Joint_Test_Action_Group"></span>JTAG (Joint Test Action Group):<span class="ez-toc-section-end"></span></h3>
+<p>Nowadays PCBs and SOCs have become smaller and advanced. Over time PCBs have complex and difficult to debug and program after the production. To make it easy for testing, debugging, and programming the boards post-production, the industry developed an interface called Joint Test Action Group(JTAG). It is used for testing, debugging, and programming interfaces using a pinout (Header) or test pads on the PCB board.<br/>Later this interface was adopted as IEEE 1149.1 standard. This standard defines the test access port (TAP) controller logic used in the processor with the JTAG interface.<br/>JTAG interface requires five pins. In many systems, the optional TRST pin is not implemented so TRST is optional. resulting in its four-wire interface<br/>the jtag pins are,</p>
+<ul>
+<li>TMS – Test Mode Select</li>
+<li>TCK – Test Clock</li>
+<li>TDI – Test Data In</li>
+<li>TDO – Test Data Out</li>
+<li>TRST – Test Reset (optional pin)</li>
+</ul>
+<p>Our upcoming blogs will cover the JTAG interface in more detail.</p>
+<h2><span class="ez-toc-section" id="Identify_JTAG_Port_on_DIVA"></span>Identify JTAG Port on DIVA:<span class="ez-toc-section-end"></span></h2>
+<p>We will scan <code>breakout 1</code> or J3 header for possible JTAG interface, as of now we don&#8217;t know which pin is what for the JTAG port.</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/05-fig4.png" alt="Fig. 4" loading="lazy"></p>
+</p>
+<p><center>Fig 4. Breakout 1</center></p>
+<p>1) Identify GND (Ground pin).<br/>The DIVA board should be powered off when checking continuity. Identify any metallic sheet area (usually metallic sheet areas are connected to ground on the board) or identify the GND pin of the input DC supply of the DIVA board.</p>
+</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/06-fig5.png" alt="Fig. 5" loading="lazy"></p>
+</p>
+<p><center>Fig 5. Identify ground pin</center></p>
+<p>2) If the Multimeter beeps, it means that the pinout is connected to the ground i.e. it is a GND pin.<br/>Now let’s connect Bus Auditor GND pin to diva GND pin and CH0-CH8 pins to header <code>Breakout 1</code> (Bus Auditor pins are labeled from 0 to 15)</p>
+</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/07-fig7.jpg" alt="Fig. 7" loading="lazy"></p>
+</p>
+<p><center>Fig 7. Pin Connections</center></p>
+<p>3) Connect both devices to PC using USB to Micro USB cable.</p>
+</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/08-fig8.jpg" alt="Fig. 8" loading="lazy"></p>
+</p>
+<p><center>Fig 9. Boards Power up</center></p>
+<p>4) Run the EXPLIoT framework (use root/sudo if your system does not allow user processes to connect to tty* devices).</p>
+</p>
+<ul>
+<li><code>$ expliot</code></li>
+</ul>
+<p>5) Run the Busauditor plugin</p>
+<ul>
+<li><code>ef&gt; run busauditor.generic.jtagscan -v 3.3 -p /dev/ttyACM0 -s 0 -e 10</code></li>
+</ul>
+<p>-v is for setting Voltage.</p>
+<p>-p dev/tty* port.</p>
+<p>-s starting channel.</p>
+<p>-e ending channel.</p>
+<p>wait for the plugin to complete JTAG port scanning.</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/09-fig9.png" alt="Fig. 9" loading="lazy"></p>
+</p>
+<p><center>Fig 9. JTAG Scan</center></p>
+<h3><span class="ez-toc-section" id="Bus_Auditor_Result"></span>Bus Auditor Result :<span class="ez-toc-section-end"></span></h3>
+<p>Here are few JTAG pins and ID code</p>
+<p>TCK: CH0</p>
+<p>TMS: CH1</p>
+<p>TDO: CH3</p>
+<p>TDI: CH2</p>
+<p>TRST: CH4</p>
+<p>and ID CODEs are</p>
+<p>ID Code : 0x4ba00477</p>
+<p>ID Code : 0x06431041</p>
+<p>ID CODE is a 32bit number unique manufacturer ID that identifies the part type in the JTAG chain. The ID code differs from vendor to vendor. here we found 2 ID codes one is from the main controller from STM electronics and one is the JTAG controller in the SOC.</p>
+<h3><span class="ez-toc-section" id="SWD_Serial_Wire_Debugger"></span>SWD (Serial Wire Debugger):<span class="ez-toc-section-end"></span></h3>
+<p>The JTAG connector requires four pins for many applications A variant of the JTAG was introduced called serial wire debug (SWD) it uses just 2 pins with clock and bi-directional data pin SWDIO and SWCLK are overlaid on the TMS and TCK pins.</p>
+<h4><span class="ez-toc-section" id="Identify_SWD_Port_on_DIVA"></span>Identify SWD Port on DIVA:<span class="ez-toc-section-end"></span></h4>
+<p>We will keep the connection same for identifying SWD pins,</p>
+<p>Run command:</p>
+<ul>
+<li><code>ef&gt; run busauditor.generic.swdscan -s 0 -e 10</code></li>
+</ul>
+<p>(Note: voltage and device port it will take default 3.3v and ttyACM0)</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/10-fig10.png" alt="Fig. 10" loading="lazy"></p>
+</p>
+<p><center>Fig 10. SWD Scan</center></p>
+<h4><span class="ez-toc-section" id="Bus_Auditor_Result-2"></span>Bus Auditor Result :<span class="ez-toc-section-end"></span></h4>
+<p>And here we found Pins</p>
+<p>SW_CLK: CHO</p>
+<p>SW_DIO: CH1</p>
+<p>and ID Code : 0x2ba01477</p>
+<p>We found SWD pins and ID code. Using this information, attackers can extract firmware, reverse engineer the logic, and flash malicious firmware on the device.<br/>JTAG/SWD adds significant capability when debugging microcontrollers However, they require access to the JTAG/SWD pins on the processor. Debugging tools like GDB and OpenOCD (Open On-Chip Debugger) can be used over JTAG/SWD to debug/manipulate the code/execution.</p>
+<h3><span class="ez-toc-section" id="I2CInter-Integrated_Circuit"></span>I2C(Inter-Integrated Circuit):<span class="ez-toc-section-end"></span></h3>
+<p>I2C is an asynchronous, multi-master, multi slave, serial communication bus which means that multiple chips can be connected to the same bus and each one can act as a master by initiating data transfer. I2C is used to communicate between low-speed peripherals ICs and processor/microcontroller within a short distance on the same board.<br/>Like UART communication, I2C only uses two wires to transmit and receive data between devices.</p>
+<ul>
+<li>SDA (Serial Data) – The line for the master and slave to send and receive data.</li>
+<li>SCL (Serial Clock) – The line that carries the clock signal.</li>
+</ul>
+<p><img src="../assets/img/posts/hardware-debug-ports/11-fig11.png" alt="Fig. 11" loading="lazy"></p>
+</p>
+<p><center>Fig 11. I2C-Communication (Source)</center></p>
+<h2><span class="ez-toc-section" id="Identify_i2c_on_Diva_Board"></span>Identify i2c on Diva Board<span class="ez-toc-section-end"></span></h2>
+<p>We will connect the bus auditor to diva pin header <code>breakout 2</code></p>
+<p><img src="../assets/img/posts/hardware-debug-ports/12-fig12.png" alt="Fig. 12" loading="lazy"></p>
+</p>
+<p><center>Fig 12. Breakout 2</center></p>
+<p>1) Identify the ground pin as the same we found earlier using a multimeter continuity test.<br/>Connect GND and other CHO-CH8 channels to the pin header breakout board<br/>see in the below figure connection made</p>
+</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/13-fig13.jpg" alt="Fig. 13" loading="lazy"></p>
+</p>
+<p><center>Fig 13. Pin Connections</center></p>
+<p>2) Connect both devices to pc using USB to Micro USB cable.</p>
+</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/14-fig14.png" alt="Fig. 14" loading="lazy"></p>
+</p>
+<p><center>Fig 14. Boards Power up</center></p>
+<p>3) Open EXPLIoT framework<br/>Run command:</p>
+</p>
+<ul>
+<li><code>ef&gt; run busauditor.generic.i2cscan-v 3.3 -p /dev/ttyACM0 -s 0 -e 10</code></li>
+</ul>
+<p><img src="../assets/img/posts/hardware-debug-ports/15-fig15.png" alt="Fig. 15" loading="lazy"></p>
+</p>
+<p><center>Fig 15. I2C Scan</center></p>
+<h4><span class="ez-toc-section" id="Bus_Auditor_Result-3"></span>Bus Auditor Result :<span class="ez-toc-section-end"></span></h4>
+<p>We can see that the bus auditor identified 2 pins out of 8 pins and found the device address.</p>
+<p>SCL: CH1</p>
+<p>SDA: CH8</p>
+<p>Device Address : (0x48)</p>
+<p>Device Address : (0x50)</p>
+<p>One of the use cases of I2C is in EEPROM chips that are connected to the microcontroller I2C pins and typically store data or code. Typical attacks would include tampering with the data, extracting sensitive information, corrupting the data, etc. We should analyze the data at rest on the EEPROM chip as well as perform run-time analysis by sniffing the I2C communication to understand the behavior and security implications.</p>
+<h2><span class="ez-toc-section" id="UART_Universal_Asynchronous_Receiver-transmitter"></span>UART (Universal Asynchronous Receiver-transmitter):<span class="ez-toc-section-end"></span></h2>
+<p><a href="https://payatu.com/blog/asmita-jha/hardware-attack-surface-uart" target="_blank" rel="noopener noreferrer">UART</a> (Universal Asynchronous Receiver Transmitter) is a hardware component that allows asynchronous serial communication between two hardware components. This can be on the same devices (microcontrollers connected to any sensor on the device) or two different devices (device microcontroller talking to a PC via an external UART hardware)</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/16-fig16.png" alt="Fig. 16" loading="lazy"></p>
+</p>
+<p><center>Fig 16. UART Communication (Img. Source)</center></p>
+<h4><span class="ez-toc-section" id="Identify_UART_on_DIVA"></span>Identify UART on DIVA:<span class="ez-toc-section-end"></span></h4>
+<p>Here we will identify UART pinouts on the PCB board when we do not know the microcontroller UART pins and the datasheet of the microcontroller.</p>
+<p>1) We will connect bus auditor channel pins to pin header breakout 3 which is on the diva.</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/17-fig17.png" alt="Fig. 17" loading="lazy"></p>
+</p>
+<p><center>Fig 17. Breakout 3</center></p>
+<p>2) First, we will identify the ground pin using a multimeter as explained earlier. one pin is VCC no need to connect it and for identifying TX, RX we will connect CH0 and CH1 of Bus Auditor.</p>
+</p>
+<p>3) Connect both devices to PC using USB to Micro USB cable.</p>
+<p><img src="../assets/img/posts/hardware-debug-ports/18-fig18.png" alt="Fig. 18" loading="lazy"></p>
+</p>
+<p><center>Fig 18. Pin Connections</center></p>
+<p>4) open EXPLIoT framework<br/>Run command:</p>
+</p>
+<ul>
+<li><code>ef&gt; run busauditor.generic.uartscan -v 3.3 -p /dev/ttyACM0 -s 0 -e 1</code></li>
+</ul>
+<p><img src="../assets/img/posts/hardware-debug-ports/19-fig19.png" alt="Fig. 19" loading="lazy"></p>
+</p>
+<p><center>Fig 19. UART Scan</center></p>
+<h3><span class="ez-toc-section" id="Bus_Auditor_Result-4"></span>Bus Auditor Result:<span class="ez-toc-section-end"></span></h3>
+<p>We found the correct baud rate and correct RX, TX pins,</p>
+<p>Baud rate is 9600</p>
+<p>RX: CH1</p>
+<p>TX: CH0</p>
+<p>It is an interesting attack surface as it may allow read/write access to the application, running on the device, over serial. In many devices, UART ports on the board are left open which anyone can connect and access over serial to get a console of some sort i.e. simple shell, custom command line consoles, log output, etc.</p>
+<p>A device will typically have a group of pin-outs connected to the microcontroller UART RX and TX pins, which are used for sending and receiving serial data. Here we identified the UART port using the Bus auditor and in the upcoming blog posts, we will see how to access the UART ports on a device.</p>
+<h3><span class="ez-toc-section" id="Bus_Auditor-2"></span>Bus Auditor:<span class="ez-toc-section-end"></span></h3>
+<p>Bus Auditor is our very own home-grown debug port scanner. If you would like to purchase Bus Auditor or for that matter any of our other hardware security tools, feel free to check out our EXPLIoT store.</p>
+<h3><span class="ez-toc-section" id="Conclusion"></span>Conclusion :<span class="ez-toc-section-end"></span></h3>
+<p>We hope this blog post gives you an overview of the hardware debug ports, how Bus auditor scans and identifies debugging and communication interfaces exposed on the PCB test pads and pinout headers. Which gives you useful information to perform hardware assessment. In later blog posts, we will cover more details of each hardware debug port.</p>
+<p>Continue to the next part &#8211; <a href="https://payatu.com/blog/asmita-jha/iot-security---part-15-(hardware-attack-surface-:-spi)" target="_blank" rel="noopener noreferrer">IoT Security &#8211; Part 15 (101 &#8211; Hardware Attack Surface : SPI)</a></p>
+<pre class="wp-block-code"><code></code></pre>
+</div>
+    </div>
+    <div class="article-archive-note">Originally published by Shakir Zari on Payatu (archived from the September 2023 Wayback Machine snapshot after the original URL went offline). Hosted locally on sha256.in.</div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>
