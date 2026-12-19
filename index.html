@@ -3,42 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Shakir Zari — Home</title>
+  <title>Shakir Zari — Hardware, IoT &amp; Cybersecurity Researcher</title>
+  <meta name="description" content="Portfolio of Shakir Zari — IoT and hardware security researcher specializing in firmware extraction, fault injection, debug interfaces, medical device security, and BLE exploitation.">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/home.css">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
 </head>
-<body>
-  <header>
-    <img src="assets/img/profile.jpg" alt="Shakir Zari" class="header-pic" />
-    <h1>Shakir Zari</h1>
-    <p class="lead">Hardware · IoT · Cybersecurity Researcher</p>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="research.html">Research</a>
-      <a href="cves.html">CVEs</a>
-      <a href="blog.html">Blog</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+<body class="home-body">
+  <div class="home-bg" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-prompt">&gt;_</span>
+        <span>sha256.in</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="research.html">Research</a>
+        <a href="cves.html">CVEs</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="intro-box">
-    <h2>Welcome</h2>
-    <p>
-      I’m <strong>Shakir Zari</strong> — an IoT and hardware security researcher passionate about breaking, reverse-engineering, and securing the devices that power our connected world.
-      With over <span class="highlight">11 years of hands-on experience</span> in vulnerability assessment, hardware penetration testing, and embedded system exploitation, I’ve helped secure everything from smart home devices and medical equipment to automotive ECUs and wearable tech.
-    </p>
+  <main class="home-main">
 
-    <p>
-      My work focuses on <strong>debug interface exploitation</strong>, <strong>firmware extraction and analysis</strong>, <strong>fault injection</strong>, and <strong>wireless protocol security</strong>.
-      I’ve reported multiple CVEs, designed custom hardware hacking tools like <em>EXPLIoT Nano</em> and <em>Bus Auditor</em>, and delivered trainings at leading security conferences.
-    </p>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>Hardware · IoT · Cybersecurity Researcher</span>
+        </div>
+        <h1 class="hero-title">Shakir Zari</h1>
+        <p class="hero-sub">
+          Breaking, reverse-engineering, and securing the embedded devices that power our connected world — from <strong>medical devices</strong> and <strong>smart wearables</strong> to <strong>automotive ECUs</strong> and <strong>smart home IoT</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="research.html">Explore Research &rarr;</a>
+          <a class="btn-secondary" href="cves.html">View CVEs (12)</a>
+        </div>
+        <div class="hero-socials">
+          <a class="social-pill" href="https://www.linkedin.com/in/shakir-zari/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+          <a class="social-pill" href="https://github.com/shakirzari" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+          <a class="social-pill" href="mailto:shakirzari.22@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
 
-    <p>
-      This portfolio is a collection of my <span class="highlight">research</span>, <span class="highlight">disclosed vulnerabilities</span>, <span class="highlight">hardware projects</span>, and <span class="highlight">thoughts</span> on the evolving landscape of IoT security.
-    </p>
-  </div>
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar-glow" aria-hidden="true"></div>
+        <div class="hero-avatar-ring" aria-hidden="true"></div>
+        <img src="assets/img/profile.jpg" alt="Shakir Zari — Hardware &amp; IoT Security Researcher" class="hero-avatar">
+      </div>
+    </section>
 
-  <footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+    <!-- Impact Stats -->
+    <section class="stats-grid" aria-label="Research highlights">
+      <div class="stat-card">
+        <div class="stat-num">11+</div>
+        <div class="stat-label">Years Experience</div>
+        <div class="stat-sub">Hardware &amp; IoT Security</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">12</div>
+        <div class="stat-label">CVE IDs</div>
+        <div class="stat-sub">8 Published · 4 Reserved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Research Papers</div>
+        <div class="stat-sub">PoCs, Reports &amp; Videos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Technical Blogs</div>
+        <div class="stat-sub">Hardware &amp; Compliance</div>
+      </div>
+    </section>
+
+    <!-- Core Focus Areas -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">// Capabilities</div>
+          <h2 class="section-title">Core Research Focus</h2>
+        </div>
+      </div>
+      <div class="focus-grid">
+        <div class="focus-card">
+          <div class="focus-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M1 9h3m-3 6h3m16-6h3m-3 6h3"/></svg>
+          </div>
+          <h3>Debug Interfaces</h3>
+          <p>Identifying and exploiting exposed SWD, JTAG, UART, and SPI debug ports for memory dumps and shell access.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <h3>Firmware Extraction</h3>
+          <p>Flash/EEPROM dumping, reverse engineering, SSL pinning bypass, and cloning embedded IoT devices.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </div>
+          <h3>Fault Injection</h3>
+          <p>Crowbar voltage glitching against STM32F4 and Renesas RH850/F1L automotive ECUs to bypass read protection.</p>
+        </div>
+        <div class="focus-card">
+          <div class="focus-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m6.5 6.5 11 11L12 23V1l5.5 5.5-11 11"/></svg>
+          </div>
+          <h3>Wireless &amp; Medical IoT</h3>
+          <p>BLE, Zigbee, and RFID/NFC assessments covering medical devices, smart wearables, and companion apps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Research -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">// Featured Work</div>
+          <h2 class="section-title">Latest Security Research</h2>
+        </div>
+        <a class="section-link" href="research.html">View all 6 projects &rarr;</a>
+      </div>
+      <div class="featured-grid">
+        <a class="featured-card" href="research/frontier-x2-ble-vulnerabilities.html">
+          <img src="assets/img/posts/frontier-x2/poster.jpg" alt="CVE-2026-5768 — Frontier X2 BLE Auth Flaw">
+          <div class="featured-body">
+            <div class="featured-meta">CVE-2026-5768 · CISA · CVSS 8.8</div>
+            <h3>Frontier X2 — BLE Auth &amp; Health Data Spoofing</h3>
+            <p>Unauthenticated BLE access, peripheral impersonation, and fabricated ECG/heart-rate telemetry.</p>
+          </div>
+        </a>
+        <a class="featured-card" href="research/caresens-dual-glucometer.html">
+          <img src="assets/img/posts/caresens-dual-glucometer/poster.jpg" alt="CareSens Dual Glucometer — Patient Data Manipulation">
+          <div class="featured-body">
+            <div class="featured-meta">MEDICAL DEVICE · SWD / JTAG</div>
+            <h3>CareSens Dual — Glucose Data Manipulation</h3>
+            <p>Modifying stored patient glucose readings in STM32L152 EEPROM via exposed hardware debug interfaces.</p>
+          </div>
+        </a>
+        <a class="featured-card" href="research/boat-smart-ring-ble-vulnerabilities.html">
+          <img src="assets/img/posts/boat-smart-ring/poster.jpg" alt="boAt Smart Ring Active Plus — 4 BLE CVEs">
+          <div class="featured-body">
+            <div class="featured-meta">WEARABLE · 4 CVEs RESERVED</div>
+            <h3>boAt Smart Ring Active Plus — BLE Security</h3>
+            <p>Malformed packets/DoS, ring cloning, unauthenticated commands, and MITM camera &amp; step manipulation.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent CVEs + Tools Split -->
+    <section class="section">
+      <div class="split-grid">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom: 16px;">
+            <div>
+              <div class="section-eyebrow">// Advisories</div>
+              <h2 class="section-title" style="font-size: 22px;">Recent CVEs</h2>
+            </div>
+            <a class="section-link" href="cves.html">All 12 CVEs &rarr;</a>
+          </div>
+          <div class="cve-list">
+            <a class="cve-row" href="cves/cve-2026-5768.html">
+              <div class="cve-row-left">
+                <div class="cve-id">CVE-2026-5768</div>
+                <div class="cve-desc">Fourth Frontier Frontier X2 &amp; App — BLE Auth Flaw</div>
+              </div>
+              <span class="sev-pill sev-high">8.8 HIGH</span>
+            </a>
+            <a class="cve-row" href="cves/cve-2025-65724.html">
+              <div class="cve-row-left">
+                <div class="cve-id">CVE-2025-65721 – 65724</div>
+                <div class="cve-desc">boAt Smart Ring Active Plus — 4 BLE Issues</div>
+              </div>
+              <span class="sev-pill sev-res">RESERVED</span>
+            </a>
+            <a class="cve-row" href="cves/cve-2024-7206.html">
+              <div class="cve-row-left">
+                <div class="cve-id">CVE-2024-7206</div>
+                <div class="cve-desc">eWeLink Zigbee Bridge Pro — SSL Pinning Bypass</div>
+              </div>
+              <span class="sev-pill sev-high">PUBLISHED</span>
+            </a>
+            <a class="cve-row" href="cves/cve-2022-3007.html">
+              <div class="cve-row-left">
+                <div class="cve-id">CVE-2022-3007</div>
+                <div class="cve-desc">SYSKA SW100 Smartwatch — Nordic BLE DFU</div>
+              </div>
+              <span class="sev-pill sev-med">CERT-In</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head" style="margin-bottom: 12px;">
+            <div>
+              <div class="section-eyebrow">// Builder &amp; Trainer</div>
+              <h2 class="section-title" style="font-size: 22px;">Tools &amp; Highlights</h2>
+            </div>
+          </div>
+          <div class="tool-item">
+            <div class="tool-name">EXPLIoT Nano</div>
+            <p>Custom hardware security testing tool designed for hands-on IoT and embedded assessments.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-name">Bus Auditor</div>
+            <p>Hardware interface identification tool for uncovering debug ports and serial buses on PCBs.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-name">Hands-On IoT Hacking Masterclass</div>
+            <p>Contributing author on hardware attack surfaces, firmware analysis, and real-world exploitation.</p>
+          </div>
+          <div class="tool-item">
+            <div class="tool-name">Conference Trainings</div>
+            <p>Delivered practical hardware hacking workshops and trainings at leading security conferences.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">// About</div>
+          <h2 class="section-title">Welcome</h2>
+        </div>
+      </div>
+      <div class="about-card">
+        <p>
+          I’m <strong>Shakir Zari</strong> — an IoT and hardware security researcher passionate about breaking, reverse-engineering, and securing the devices that power our connected world.
+          With over <span class="highlight">11 years of hands-on experience</span> in vulnerability assessment, hardware penetration testing, and embedded system exploitation, I’ve helped secure everything from smart home devices and medical equipment to automotive ECUs and wearable tech.
+        </p>
+        <p>
+          My work focuses on <strong>debug interface exploitation</strong>, <strong>firmware extraction and analysis</strong>, <strong>fault injection</strong>, and <strong>wireless protocol security</strong>.
+          I’ve reported multiple CVEs, designed custom hardware hacking tools like <em>EXPLIoT Nano</em> and <em>Bus Auditor</em>, and delivered trainings at leading security conferences.
+        </p>
+        <p>
+          This portfolio is a collection of my <span class="highlight">research</span>, <span class="highlight">disclosed vulnerabilities</span>, <span class="highlight">hardware projects</span>, and <span class="highlight">thoughts</span> on the evolving landscape of IoT security.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="home-footer">© 2026 Shakir Zari — Built with GitHub Pages</footer>
 </body>
 </html>
