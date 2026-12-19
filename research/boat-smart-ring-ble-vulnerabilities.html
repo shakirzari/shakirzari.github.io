@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breaking BLE Security in boAt Smart Ring Active Plus — Four Vulnerabilities (CVE-2025-65721 to 65724) — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <style>
+    .poster-img {
+      display: block;
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+    .video-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(0, 255, 200, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+    .video-card h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+    .video-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #b7ded3;
+    }
+    .video-card video {
+      width: 100%;
+      max-height: 560px;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+    }
+    .status-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      vertical-align: middle;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 8px;
+    }
+    .tag-chip {
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(0, 255, 200, 0.08);
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../research.html">&larr; Back to Research</a>
+  <article class="article-card">
+    <h2 class="article-title">Breaking BLE Security in boAt Smart Ring Active Plus: Four Vulnerabilities Discovered</h2>
+    <p class="article-subtitle">BLE packet handling, device impersonation, improper GATT access control, and health-data manipulation / unauthorized camera control (CVE-2025-65721 – CVE-2025-65724).</p>
+    <div class="article-meta">
+      <span>By <strong>Shakir Zari</strong></span>
+      <span>·</span>
+      <span>Research Area: BLE, IoT &amp; Wearable Security</span>
+      <span>·</span>
+      <span>4 CVEs Reserved by MITRE</span>
+    </div>
+
+    <img class="poster-img" src="../assets/img/posts/boat-smart-ring/poster.jpg" alt="Hacking boAt Smart Ring Active Plus — 4 CVEs Assigned by MITRE">
+
+    <div class="article-content">
+
+      <h2>1. Introduction</h2>
+      <p>Smart wearables such as smart rings and smartwatches collect sensitive personal health data, including step counts, heart rate, blood oxygen saturation (SpO<sub>2</sub>), and other biometric measurements. These devices communicate with companion mobile applications primarily over <strong>Bluetooth Low Energy (BLE)</strong>.</p>
+      <p>During security research on the <strong>boAt Smart Ring Active Plus</strong>, I investigated its BLE communication, device behavior, GATT services, and interaction with the <strong>boAt Crest Android application (v5.0.61)</strong>. The assessment uncovered four vulnerabilities affecting packet handling, access control, device identity verification, and BLE communication security.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>CVE ID</th>
+            <th>Finding</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="../cves/cve-2025-65721.html"><strong>CVE-2025-65721</strong></a></td>
+            <td>Malformed BLE packets can alter device identity or cause instability (DoS)</td>
+            <td><span class="status-badge">Reserved</span></td>
+          </tr>
+          <tr>
+            <td><a href="../cves/cve-2025-65722.html"><strong>CVE-2025-65722</strong></a></td>
+            <td>Companion application accepts impersonated or cloned BLE devices</td>
+            <td><span class="status-badge">Reserved</span></td>
+          </tr>
+          <tr>
+            <td><a href="../cves/cve-2025-65723.html"><strong>CVE-2025-65723</strong></a></td>
+            <td>Improper BLE access control allows unauthenticated device operations</td>
+            <td><span class="status-badge">Reserved</span></td>
+          </tr>
+          <tr>
+            <td><a href="../cves/cve-2025-65724.html"><strong>CVE-2025-65724</strong></a></td>
+            <td>Insecure BLE communication allows data manipulation and unauthorized camera control</td>
+            <td><span class="status-badge">Reserved</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><em>Note: These four CVE IDs are currently reserved by MITRE pending public reference publication.</em></p>
+
+      <h2>2. Target Reconnaissance</h2>
+      <p>The assessment focused on the communication and trust boundaries between the smart ring and the official boAt Crest companion app, covering:</p>
+      <ul>
+        <li>BLE advertising and device discovery</li>
+        <li>GATT services and characteristic enumeration</li>
+        <li>BLE read and write operations</li>
+        <li>Device identity and connection validation</li>
+        <li>Communication flow between the ring and companion application</li>
+        <li>Device behavior when handling unexpected or malformed BLE packets</li>
+      </ul>
+
+      <table>
+        <tbody>
+          <tr><th>Product</th><td>boAt Smart Ring Active Plus</td></tr>
+          <tr><th>Companion Application</th><td>boAt Crest (Android)</td></tr>
+          <tr><th>Application Version</th><td><code>5.0.61</code></td></tr>
+          <tr><th>Communication Protocol</th><td>Bluetooth Low Energy (BLE)</td></tr>
+        </tbody>
+      </table>
+
+      <h2>3. CVE-2025-65721 — Malformed BLE Packets Alter Device Identity or Cause DoS</h2>
+      <p><strong>Description:</strong> During BLE robustness testing, malformed packets were sent to evaluate how the smart ring processed unexpected input. Crafted malformed BLE packets were observed affecting the ring's advertised identity — including its advertised name and MAC address — and causing device instability such as crashes or resets.</p>
+      <p><strong>Reproduction Outline:</strong></p>
+      <ol>
+        <li>Scan for BLE devices and identify the target smart ring.</li>
+        <li>Record its baseline advertising parameters (name and MAC address).</li>
+        <li>Send controlled malformed BLE packets to the target device.</li>
+        <li>Observe changes to the advertised identity and monitor for resets, crashes, or loss of availability.</li>
+      </ol>
+      <p><strong>Security Impact:</strong> An attacker within BLE range may alter the device's advertised identity or trigger instability/denial of service, preventing normal discovery and connection with the companion app.</p>
+
+      <h2>4. CVE-2025-65722 — Companion App Accepts Cloned BLE Devices</h2>
+      <p><strong>Description:</strong> Testing of the boAt Crest application's peripheral verification showed that the app accepted an impersonated or cloned BLE peripheral as a genuine Smart Ring Active Plus, indicating insufficient application-side device identity verification.</p>
+      <p><strong>Reproduction Outline:</strong></p>
+      <ol>
+        <li>Capture the BLE advertising information of the genuine smart ring.</li>
+        <li>Configure a test BLE peripheral to broadcast the corresponding device identity.</li>
+        <li>Open the boAt Crest application and observe it accepting and connecting to the impersonated peripheral.</li>
+      </ol>
+      <p><strong>Security Impact:</strong> An attacker can impersonate a legitimate smart ring to mislead the companion application and interact with app features expecting a genuine peripheral.</p>
+
+      <h2>5. CVE-2025-65723 — Improper BLE Access Control</h2>
+      <p><strong>Description:</strong> During GATT characteristic testing, sensitive device operations could be triggered via BLE write requests without adequate authentication or authorization — including initiating heart-rate measurement and calibration operations.</p>
+      <p><strong>Observed Command Payloads:</strong></p>
+      <p>Heart-rate measurement command:</p>
+      <pre><code>69 01 00 00 00 00 00 00 00 00 00 00 00 00 00 6A</code></pre>
+      <p>Calibration command:</p>
+      <pre><code>A1 01 00 00 00 00 00 00 00 00 00 00 00 00 00 A2</code></pre>
+      <p><strong>Reproduction Outline:</strong></p>
+      <ol>
+        <li>Scan and connect to the smart ring using a BLE testing setup.</li>
+        <li>Enumerate available GATT services and identify the writable command characteristic.</li>
+        <li>Write the heart-rate measurement payload and observe the ring's response without an authenticated session.</li>
+        <li>Repeat with the calibration payload to verify unauthorized triggering of the operation.</li>
+      </ol>
+      <p><strong>Security Impact:</strong> An attacker within BLE range can trigger supported ring functions without authorization, leading to unauthorized control and unexpected device operation.</p>
+
+      <h2>6. CVE-2025-65724 — Insecure BLE Communication: Data Manipulation &amp; Camera Control</h2>
+      <p><strong>Description:</strong> Examination of the BLE communication between the smart ring and the boAt Crest companion application revealed weaknesses that enabled manipulation of exchanged data and unauthorized control operations. During testing, I demonstrated manipulating health metrics displayed by the companion app — including <strong>step count</strong> (modified from <code>0</code> to <code>10,000</code> steps), <strong>heart rate</strong>, and <strong>SpO<sub>2</sub></strong> — as well as triggering the phone's <strong>camera shutter</strong> through BLE without expected user interaction.</p>
+
+      <div class="video-card">
+        <h4>PoC Video — MITM Camera Control &amp; Step Count Manipulation (0 &rarr; 10,000 Steps)</h4>
+        <p>Live demonstration capturing and manipulating BLE traffic between the boAt Smart Ring Active Plus and the boAt Crest app to trigger remote camera capture and modify the reported step count from 0 to 10,000 steps.</p>
+        <video controls preload="metadata">
+          <source src="../assets/videos/boat-smart-ring/cve-2025-65724-poc.mp4" type="video/mp4">
+          Your browser does not support MP4 video. <a href="../assets/videos/boat-smart-ring/cve-2025-65724-poc.mp4">Download PoC Video</a>.
+        </video>
+      </div>
+
+      <p><strong>Security Impact:</strong> An attacker within BLE range can tamper with health telemetry displayed in the companion app and trigger the device's camera without the user's intended action.</p>
+
+      <h2>7. Overall Security Impact</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>CVE ID</th>
+            <th>Potential Impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>CVE-2025-65721</td><td>Device identity manipulation and denial of service</td></tr>
+          <tr><td>CVE-2025-65722</td><td>Device impersonation and acceptance of fake peripherals</td></tr>
+          <tr><td>CVE-2025-65723</td><td>Unauthorized triggering of ring functions (heart-rate, calibration)</td></tr>
+          <tr><td>CVE-2025-65724</td><td>Health-data manipulation (steps, HR, SpO<sub>2</sub>) and unauthorized camera control</td></tr>
+        </tbody>
+      </table>
+
+      <h2>8. Recommended Security Improvements</h2>
+      <ul>
+        <li><strong>BLE authentication:</strong> Require authenticated pairing and establish trust before accepting sensitive commands.</li>
+        <li><strong>GATT access control:</strong> Restrict sensitive read and write characteristics to authorized sessions.</li>
+        <li><strong>Cryptographic device identity:</strong> Verify device authenticity cryptographically rather than relying on advertised names or MAC addresses.</li>
+        <li><strong>Message integrity:</strong> Protect BLE messages against tampering and replay attacks.</li>
+        <li><strong>Input validation:</strong> Strictly validate packet length, structure, command IDs, and parameter ranges.</li>
+        <li><strong>Application-side validation:</strong> Confirm the connected peripheral's identity before accepting telemetry or sending commands.</li>
+        <li><strong>Secure camera control:</strong> Require explicit authorization and user confirmation for camera-trigger operations.</li>
+      </ul>
+
+      <h2>9. Responsible Disclosure</h2>
+      <p>These four vulnerabilities were submitted to MITRE for CVE assignment, resulting in the following reserved IDs: <strong>CVE-2025-65721</strong>, <strong>CVE-2025-65722</strong>, <strong>CVE-2025-65723</strong>, and <strong>CVE-2025-65724</strong>. Additional packet captures and PoC recordings will be appended as they are archived.</p>
+
+      <h2>10. Conclusion</h2>
+      <p>Securing a wearable device requires end-to-end protection across the device firmware, BLE protocol, GATT permissions, and companion mobile application. Bluetooth communication should never be trusted solely because a device is nearby or advertises a familiar identity.</p>
+
+      <div class="tag-row">
+        <span class="tag-chip">#BLESecurity</span>
+        <span class="tag-chip">#WearableSecurity</span>
+        <span class="tag-chip">#IoTSecurity</span>
+        <span class="tag-chip">#HardwareSecurity</span>
+        <span class="tag-chip">#boAtSmartRing</span>
+        <span class="tag-chip">#MITM</span>
+        <span class="tag-chip">#ResponsibleDisclosure</span>
+      </div>
+    </div>
+
+    <div class="article-archive-note">
+      Research by Shakir Zari on a researcher-owned test device, shared for security awareness and defensive improvement. Do not test devices or systems without authorization.
+    </div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>
