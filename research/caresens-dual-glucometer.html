@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareSens Dual Glucometer — Patient Data Manipulation via Hardware Debug Interfaces — Shakir Zari</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <style>
+    .poster-img {
+      display: block;
+      max-width: 680px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 20px 0 8px;
+    }
+    .tag-chip {
+      font-size: 13px;
+      color: var(--accent);
+      background: rgba(0, 255, 200, 0.08);
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .pdf-frame {
+      width: 100%;
+      height: 760px;
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      border-radius: 12px;
+      background: #111;
+      margin-top: 14px;
+    }
+    .pdf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../research.html">&larr; Back to Research</a>
+  <article class="article-card">
+    <h2 class="article-title">Patient Data Manipulation in the CareSens Dual Glucometer via Hardware Debug Interfaces</h2>
+    <p class="article-subtitle">Can patient data stored in a medical device be manipulated through hardware interfaces — and does requiring physical access make this security concern any less important?</p>
+    <div class="article-meta">
+      <span>By <strong>Shakir Zari &amp; Jerin Sunny</strong></span>
+      <span>·</span>
+      <span>Published: December 2026</span>
+      <span>·</span>
+      <span>Medical Device &amp; Hardware Security Research</span>
+    </div>
+
+    <img class="poster-img" src="../assets/img/posts/caresens-dual-glucometer/poster.jpg" alt="Medical device data can be manipulated — CareSens Dual Glucometer showing modified 899 mg/dL reading">
+
+    <div class="article-content">
+      <p><strong>Can patient data stored in a medical device be manipulated through hardware interfaces?</strong></p>
+
+      <p>Some time ago, during our hardware security research, we identified and demonstrated patient glucose data manipulation in the <strong>CareSens Dual Glucometer</strong> through its exposed hardware debug interfaces.</p>
+
+      <p>We successfully extracted and modified stored glucose readings in device memory and displayed the manipulated values directly on the glucometer's LCD screen (changing a stored reading of <code>119 mg/dL</code> to <code>899 mg/dL</code>).</p>
+
+      <p>The finding was submitted to <strong>VINCE (CERT/CC)</strong> under reference <code>vrf26-06-LHXZD</code> for CVE consideration, but was not accepted under the physical-access exclusion criteria.</p>
+
+      <blockquote>
+        When medical device data can be manipulated, the consequences go beyond data integrity — they can influence treatment decisions and put patient safety at risk. Does requiring physical access make this security concern any less important?
+      </blockquote>
+
+      <p>Research conducted with <a href="https://www.linkedin.com/in/jerin-sunny/" target="_blank" rel="noopener noreferrer">Jerin Sunny</a>.</p>
+
+      <h2>Technical Summary</h2>
+      <table>
+        <tbody>
+          <tr>
+            <th>Target Device</th>
+            <td>CareSens Dual Glucometer (blood glucose &amp; &beta;-ketone meter; pairs with <em>CareSens Air</em> Android v1.1.15)</td>
+          </tr>
+          <tr>
+            <th>MCUs &amp; Interfaces</th>
+            <td>STM32L152 (exposed <strong>SWD</strong>) &amp; CC2640 (exposed <strong>JTAG</strong>)</td>
+          </tr>
+          <tr>
+            <th>Finding ID</th>
+            <td><strong>HW-01</strong> — Extracting and Modifying Memory Contents including User Data via On-Chip Debug Interface</td>
+          </tr>
+          <tr>
+            <th>Impact</th>
+            <td>Extract firmware, BLE pairing info, and patient data; modify stored memory contents including patient glucose readings</td>
+          </tr>
+          <tr>
+            <th>CVSS v3.0</th>
+            <td><strong>6.8 (Medium)</strong> — <code>AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</code></td>
+          </tr>
+          <tr>
+            <th>Disclosure Reference</th>
+            <td>VINCE submission <code>vrf26-06-LHXZD</code> (declined under physical-access exclusion criteria)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Summary of Reproduction Steps</h2>
+      <ol>
+        <li>Teardown the CareSens Dual glucometer and identify the PCB components and exposed debug test points.</li>
+        <li>Locate the unprotected <strong>SWD</strong> interface on the <strong>STM32L152</strong> MCU and the <strong>JTAG</strong> interface on the <strong>CC2640</strong> BLE MCU.</li>
+        <li>Connect a <strong>SEGGER J-Link</strong> debugger to the test points using jumper wires.</li>
+        <li>Dump the flash and EEPROM memory via the debug interface (no read/debug protection enabled), reading 8,192 bytes from STM32L152 EEPROM at <code>0x08080000</code>.</li>
+        <li>Modify the stored glucose reading in the dumped EEPROM binary (from <code>119 mg/dL</code> to <code>899 mg/dL</code>) and write it back to the STM32L152.</li>
+        <li>Power on the device and observe the manipulated reading (<code>899 mg/dL</code>) displayed directly on the glucometer screen.</li>
+      </ol>
+
+      <h2>Full Vulnerability Assessment Report (PDF)</h2>
+      <p>The complete technical report (<code>vrf26-06-LHXZD_CareSense_Dual.pdf</code>, 7 pages) is hosted locally below:</p>
+      <div class="pdf-actions">
+        <a class="btn" href="../assets/docs/vrf26-06-LHXZD_CareSense_Dual.pdf" target="_blank" rel="noopener noreferrer">Open PDF in New Tab</a>
+        <a class="btn" href="../assets/docs/vrf26-06-LHXZD_CareSense_Dual.pdf" download>Download Report PDF</a>
+      </div>
+      <iframe class="pdf-frame" src="../assets/docs/vrf26-06-LHXZD_CareSense_Dual.pdf" title="CareSens Dual Glucometer Vulnerability Assessment Report"></iframe>
+
+      <div class="tag-row">
+        <span class="tag-chip">#HardwareSecurity</span>
+        <span class="tag-chip">#MedicalDeviceSecurity</span>
+        <span class="tag-chip">#EmbeddedSecurity</span>
+        <span class="tag-chip">#CyberSecurity</span>
+        <span class="tag-chip">#PatientSafety</span>
+        <span class="tag-chip">#CareSensDual</span>
+        <span class="tag-chip">#Glucometer</span>
+      </div>
+    </div>
+
+    <div class="article-archive-note">
+      Research &amp; report by Shakir Zari and Jerin Sunny. Report PDF and poster image are hosted locally on sha256.in.
+    </div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+</body>
+</html>

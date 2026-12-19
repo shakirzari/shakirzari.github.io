@@ -45,28 +45,6 @@
       box-shadow: 0 22px 60px rgba(0, 255, 200, .18);
       border-color: rgba(0, 255, 200, 0.45);
     }
-    .blog-card-featured {
-      display: grid;
-      grid-template-columns: 200px 1fr;
-      gap: 22px;
-      align-items: center;
-    }
-    .blog-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 255, 200, 0.22);
-      display: block;
-    }
-    @media (max-width: 640px) {
-      .blog-card-featured {
-        grid-template-columns: 1fr;
-      }
-      .blog-thumb {
-        max-width: 260px;
-      }
-    }
     .blog-meta {
       color: #82a79c;
       font-size: 13px;
@@ -113,17 +91,6 @@
 </header>
 
 <main class="blog-wrap">
-
-  <article class="blog-card blog-card-featured">
-    <a href="blogs/caresens-dual-glucometer.html">
-      <img class="blog-thumb" src="assets/img/posts/caresens-dual-glucometer/poster.jpg" alt="CareSens Dual Glucometer — Patient Data Manipulation">
-    </a>
-    <div>
-      <div class="blog-meta">December 2026 · Medical Device Security · Hardware Security</div>
-      <h3 class="blog-title"><a href="blogs/caresens-dual-glucometer.html">CareSens Dual Glucometer — Patient Data Manipulation via Hardware Debug Interfaces</a></h3>
-      <p class="blog-desc">Demonstrating extraction and modification of stored patient glucose readings via exposed SWD/JTAG debug ports on the CareSens Dual glucometer (CVSS 6.8, VINCE ref <code>vrf26-06-LHXZD</code>). Includes full PDF report and poster.</p>
-    </div>
-  </article>
 
   <article class="blog-card">
     <div class="blog-meta">January 25, 2023 · Hardware Security</div>
