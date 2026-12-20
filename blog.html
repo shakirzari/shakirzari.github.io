@@ -8,80 +8,25 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <style>
-    body {
-      background: #050506;
-      color: #cfeee6;
-      font-family: Consolas, monospace;
+    .blog-grid .thumb {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
     }
-    header nav {
-      text-align: center;
-      margin-top: 20px;
-    }
-    header nav a {
-      margin: 0 12px;
-      color: #00ffcc;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    header nav a:hover {
-      text-decoration: underline;
-    }
-    .blog-wrap {
-      max-width: 1100px;
-      margin: 36px auto;
-      padding: 0 18px;
-      display: grid;
-      gap: 24px;
-    }
-    .blog-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.25));
-      border: 1px solid rgba(0, 255, 200, 0.20);
-      border-radius: 16px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .04);
-      padding: 22px 26px;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
-    }
-    .blog-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 60px rgba(0, 255, 200, .18);
-      border-color: rgba(0, 255, 200, 0.45);
-    }
-    .blog-meta {
-      color: #82a79c;
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
-    .blog-title {
-      margin: 0 0 8px;
-      font-size: 22px;
-      font-weight: 800;
-    }
-    .blog-title a {
-      color: #00ffcc;
+    .blog-grid .title a {
+      color: var(--accent);
       text-decoration: none;
     }
-    .blog-title a:hover {
+    .blog-grid .title a:hover {
       text-decoration: underline;
-    }
-    .blog-desc {
-      color: #a4cfc2;
-      font-size: 15px;
-      line-height: 1.6;
-      margin: 0;
-    }
-    footer {
-      text-align: center;
-      color: #666;
-      padding: 20px;
-      font-size: 14px;
-      margin-top: 40px;
-      border-top: 1px solid rgba(255, 255, 255, .08);
     }
   </style>
 </head>
 <body>
 <header>
-  <h1 style="text-align:center;color:#00ffcc;">My Blog Posts</h1>
+  <h1>My Blog Posts</h1>
   <nav>
     <a href="index.html">Home</a>
     <a href="research.html">Research</a>
@@ -92,44 +37,82 @@
   </nav>
 </header>
 
-<main class="blog-wrap">
+<main class="container">
+  <div class="grid blog-grid">
 
-  <article class="blog-card">
-    <div class="blog-meta">January 25, 2023 · Hardware Security</div>
-    <h3 class="blog-title"><a href="blogs/hardware-debug-ports.html">Introduction &amp; Identification of Hardware Debug Ports</a></h3>
-    <p class="blog-desc">Learn how to identify UART, JTAG, SPI, and SWD interfaces on embedded boards — a crucial skill for firmware extraction and hardware exploitation.</p>
-  </article>
+    <article class="card">
+      <a href="blogs/hardware-debug-ports.html">
+        <img class="thumb" src="assets/img/posts/hardware-debug-ports/poster.jpg" alt="Hardware Debug Ports — UART, JTAG, SWD, and I2C Identification">
+      </a>
+      <div class="card-body">
+        <div class="meta">Hardware Security · Jan 25, 2023</div>
+        <h3 class="title"><a href="blogs/hardware-debug-ports.html">Introduction &amp; Identification of Hardware Debug Ports</a></h3>
+        <p class="desc">Learn how to identify UART, JTAG, SPI, and SWD interfaces on embedded boards — a crucial skill for firmware extraction and hardware exploitation.</p>
+        <div class="actions"><a class="btn" href="blogs/hardware-debug-ports.html">Read Post</a></div>
+      </div>
+    </article>
 
-  <article class="blog-card">
-    <div class="blog-meta">July 8, 2022 · IoT Compliance</div>
-    <h3 class="blog-title"><a href="blogs/iot-security-compliances.html">IoT Security Compliances</a></h3>
-    <p class="blog-desc">A detailed overview of IoT security standards, regulations, and compliance requirements — and why they matter in product security.</p>
-  </article>
+    <article class="card">
+      <a href="blogs/iot-security-compliances.html">
+        <img class="thumb" src="assets/img/posts/iot-security-compliances/poster.jpg" alt="IoT Security Compliances — Standards and Regulations">
+      </a>
+      <div class="card-body">
+        <div class="meta">IoT Compliance · Jul 8, 2022</div>
+        <h3 class="title"><a href="blogs/iot-security-compliances.html">IoT Security Compliances</a></h3>
+        <p class="desc">A detailed overview of IoT security standards, regulations, and compliance requirements — and why they matter in product security.</p>
+        <div class="actions"><a class="btn" href="blogs/iot-security-compliances.html">Read Post</a></div>
+      </div>
+    </article>
 
-  <article class="blog-card">
-    <div class="blog-meta">July 4, 2022 · Hardware Hacking</div>
-    <h3 class="blog-title"><a href="blogs/fundamental-guide-to-hardware-hacking.html">A Fundamental Guide to Hardware Hacking</a></h3>
-    <p class="blog-desc">From tools to techniques — this guide walks you through the essentials of hardware security testing and vulnerability research.</p>
-  </article>
+    <article class="card">
+      <a href="blogs/fundamental-guide-to-hardware-hacking.html">
+        <img class="thumb" src="assets/img/posts/fundamental-guide-to-hardware-hacking/poster.jpg" alt="A Fundamental Guide to Hardware Hacking">
+      </a>
+      <div class="card-body">
+        <div class="meta">Hardware Hacking · Jul 4, 2022</div>
+        <h3 class="title"><a href="blogs/fundamental-guide-to-hardware-hacking.html">A Fundamental Guide to Hardware Hacking</a></h3>
+        <p class="desc">From tools to techniques — this guide walks you through the essentials of hardware security testing and vulnerability research.</p>
+        <div class="actions"><a class="btn" href="blogs/fundamental-guide-to-hardware-hacking.html">Read Post</a></div>
+      </div>
+    </article>
 
-  <article class="blog-card">
-    <div class="blog-meta">June 20, 2022 · Gear &amp; Tools</div>
-    <h3 class="blog-title"><a href="blogs/5-best-gifts-for-hackers.html">5 Best Gifts for Hackers — Essentials for the Hacking World</a></h3>
-    <p class="blog-desc">A curated list of must-have tools, gadgets, and gear every hardware hacker should own to level up their IoT security skills.</p>
-  </article>
+    <article class="card">
+      <a href="blogs/5-best-gifts-for-hackers.html">
+        <img class="thumb" src="assets/img/posts/5-best-gifts-for-hackers/poster.jpg" alt="5 Best Gifts for Hackers — Essentials for the Hacking World">
+      </a>
+      <div class="card-body">
+        <div class="meta">Gear &amp; Tools · Jun 20, 2022</div>
+        <h3 class="title"><a href="blogs/5-best-gifts-for-hackers.html">5 Best Gifts for Hackers — Essentials for the Hacking World</a></h3>
+        <p class="desc">A curated list of must-have tools, gadgets, and gear every hardware hacker should own to level up their IoT security skills.</p>
+        <div class="actions"><a class="btn" href="blogs/5-best-gifts-for-hackers.html">Read Post</a></div>
+      </div>
+    </article>
 
-  <article class="blog-card">
-    <div class="blog-meta">June 6, 2022 · RFID / NFC</div>
-    <h3 class="blog-title"><a href="blogs/all-about-chameleon-tiny.html">All About Chameleon Tiny</a></h3>
-    <p class="blog-desc">An overview of Chameleon Tiny — a versatile RFID/NFC emulation tool — and how it can be used for security research and penetration testing.</p>
-  </article>
+    <article class="card">
+      <a href="blogs/all-about-chameleon-tiny.html">
+        <img class="thumb" src="assets/img/posts/all-about-chameleon-tiny/poster.jpg" alt="All About Chameleon Tiny — RFID/NFC Emulator">
+      </a>
+      <div class="card-body">
+        <div class="meta">RFID / NFC · Jun 6, 2022</div>
+        <h3 class="title"><a href="blogs/all-about-chameleon-tiny.html">All About Chameleon Tiny</a></h3>
+        <p class="desc">An overview of Chameleon Tiny — a versatile RFID/NFC emulation tool — and how it can be used for security research and penetration testing.</p>
+        <div class="actions"><a class="btn" href="blogs/all-about-chameleon-tiny.html">Read Post</a></div>
+      </div>
+    </article>
 
-  <article class="blog-card">
-    <div class="blog-meta">September 1, 2020 · Hardware Recon</div>
-    <h3 class="blog-title"><a href="blogs/introduction-to-hardware-recon.html">Introduction to Hardware Recon</a></h3>
-    <p class="blog-desc">A deep dive into the first step of hardware hacking: reconnaissance. Learn how to identify components, interfaces, and attack vectors on embedded devices.</p>
-  </article>
+    <article class="card">
+      <a href="blogs/introduction-to-hardware-recon.html">
+        <img class="thumb" src="assets/img/posts/introduction-to-hardware-recon/poster.jpg" alt="Introduction to Hardware Recon — IoT Security Part 13">
+      </a>
+      <div class="card-body">
+        <div class="meta">Hardware Recon · Sep 1, 2020</div>
+        <h3 class="title"><a href="blogs/introduction-to-hardware-recon.html">Introduction to Hardware Recon</a></h3>
+        <p class="desc">A deep dive into the first step of hardware hacking: reconnaissance. Learn how to identify components, interfaces, and attack vectors on embedded devices.</p>
+        <div class="actions"><a class="btn" href="blogs/introduction-to-hardware-recon.html">Read Post</a></div>
+      </div>
+    </article>
 
+  </div>
 </main>
 
 <footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
