@@ -72,7 +72,6 @@
 <p><center>Fig 3. DIVA Board Layout</center></p>
 <p>We can see the DIVA board layout in the photo with all peripherals and breakouts marked.<br/>we will identify JTAG/SWD, UART, I2C ports on breakout1, breakout2, and breakout3.=</p>
 </p>
-<a href="https://training.expliot.io/p/hardware-hacking-101?utm_source=Blogs&utm_medium=banner&utm_campaign=hardware_hacking&utm_content=banner" target="_blank" rel="noopener noreferrer"><img src="../assets/img/posts/hardware-debug-ports/04-MicrosoftTeams-image-2023-05-08T222944.638.png" alt="" loading="lazy"></a>
 <h3><span class="ez-toc-section" id="JTAG_Joint_Test_Action_Group"></span>JTAG (Joint Test Action Group):<span class="ez-toc-section-end"></span></h3>
 <p>Nowadays PCBs and SOCs have become smaller and advanced. Over time PCBs have complex and difficult to debug and program after the production. To make it easy for testing, debugging, and programming the boards post-production, the industry developed an interface called Joint Test Action Group(JTAG). It is used for testing, debugging, and programming interfaces using a pinout (Header) or test pads on the PCB board.<br/>Later this interface was adopted as IEEE 1149.1 standard. This standard defines the test access port (TAP) controller logic used in the processor with the JTAG interface.<br/>JTAG interface requires five pins. In many systems, the optional TRST pin is not implemented so TRST is optional. resulting in its four-wire interface<br/>the jtag pins are,</p>
 <ul>
