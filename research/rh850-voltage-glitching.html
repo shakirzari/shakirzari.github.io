@@ -157,8 +157,8 @@ Each command ends with a constant 0x03, preceded by a 1 byte checksum.
 
 <p>After the initial characterization was obtained, we replaced the capacitors at the glitch injection point to obtain more precise and desirable glitch. Even after few glitch cycle runs, we didn’t obtain any fruitful results, so we decided to look more into the glitch parameters. We observed that the glitch voltage levels were not varying precisely  as required. With <code class="language-plaintext highlighter-rouge">Chipwhisperer Lite</code> we were not able to control glitch voltage level precisely. So, we modified a circuitry in CW which allowed us to control the glitch voltage levels more precisely as shown below.</p>
 
-<video class="center" width="60%" autoplay="" loop="" muted="">
-  
+<video class="center" width="60%" autoplay loop muted playsinline controls style="display:block;max-width:100%;margin:16px auto;border-radius:10px;">
+  <source src="../assets/videos/rh850-voltage-glitching/glitch.webm" type="video/webm">
 </video>
 
 <p>After many glitch runs, we identified that Glitch Width should be under 100ns, and the glitch should be injected as soon as the ID Code Check command ends.</p>
@@ -167,8 +167,8 @@ Each command ends with a constant 0x03, preceded by a 1 byte checksum.
 
 <p>With modified circuitry in place, and fine tuning the glitch parameters, finally the glitch was successful, and we obtained some data. The below figure shows where the glitch was successful, and the device ID was read successfully as shown below.</p>
 
-<video class="center" width="80%" autoplay="" loop="" muted="">
-  
+<video class="center" width="80%" autoplay loop muted playsinline controls style="display:block;max-width:100%;margin:16px auto;border-radius:10px;">
+  <source src="../assets/videos/rh850-voltage-glitching/rh850_mem_read.webm" type="video/webm">
 </video>
 
 <p>One of the observation was that there is no authentication check for each memory read command, once the ID Code authentication is bypassed data from all the memory regions could be read without the need for further authentication. But still the whole memory region could not be read with one successful glitch and  multiple glitches were required to extract the data from the whole memory region, as the target stops responding in between memory read. But as compared to STM MCUs where each memory read command required authentication to be bypassed as described in the previous <a href="https://jerinsunny.github.io/stm32_vglitch/" target="_blank" rel="noopener noreferrer">blog</a>, our target MCU(RH850) required way less successful glitches.</p>

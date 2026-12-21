@@ -304,8 +304,8 @@ Analyzing the intercepted traffic, we can see the actual payload data transmitte
 <p>Now we further analyzed the communication for authentication information such as authentication tokens or device keys, which the device uses to authenticate itself to the cloud. 
 We found that the important parameters used to identify and authenticate the device were - device ID , chip ID and the device key. With the parameters obtained , we can now perform authenticated requests to the cloud server as the device and act as the IoT Device remotely, thus sucessfully cloning the device.</p>
 
-<video class="center" width="80%" autoplay="" loop="" muted="">
-  
+<video class="center" width="80%" autoplay loop muted playsinline controls style="display:block;max-width:100%;margin:16px auto;border-radius:10px;">
+  <source src="../assets/videos/sonoff-firmware-extraction/clone.webm" type="video/webm">
 </video>
 
 <p>We also observed that the cloud server does not check whether the device is already connected. Once the attacker obtains these parameters, they can initiate a connection to the cloud server as the device. In such cases, the cloud server drops the existing legitimate connection, making the device unavailable to the existing user.</p>

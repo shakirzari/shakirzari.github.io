@@ -184,8 +184,8 @@ We tested out other glitching tools such as <code class="language-plaintext high
 <h4 id="note">Note</h4>
 <p>During the process of narrowing down the glitch parameters, we observed that positive ack response for Read Memory command is obtained, but on comparing the data, we only got zeros as data as shown below. This meant that RDP1 level was successfully bypassed but we were not able to read the data.</p>
 
-<video class="center" width="80%" autoplay="" loop="" muted="">
-  
+<video class="center" width="80%" autoplay loop muted playsinline controls style="display:block;max-width:100%;margin:16px auto;border-radius:10px;">
+  <source src="../assets/videos/stm32-voltage-glitching/Pcrop.webm" type="video/webm">
 </video>
 
 <p>Upon further analysis, it became apparent that the Option Byte for PCROP (SPRMOD) was inadvertently getting set during the voltage glitching process. This suggests the need to fine-tune the glitch to prevent unintended setting of PCROP during glitching.</p>
@@ -207,8 +207,8 @@ We tested out other glitching tools such as <code class="language-plaintext high
 
 <p>As explained in the above <a href="#stm32-bootloader-features">section</a>, a single Read Memory Command can only read 256 bytes of data before reading the next block of data. Since the targets flash size is of 256KB, a total of 1024 successful glitches were required to extract the whole flash memory. The glitch setup was kept running till the whole firmware was extracted.</p>
 
-<video class="center" width="80%" autoplay="" loop="" muted="">
-  
+<video class="center" width="80%" autoplay loop muted playsinline controls style="display:block;max-width:100%;margin:16px auto;border-radius:10px;">
+  <source src="../assets/videos/stm32-voltage-glitching/memory_read_1.webm" type="video/webm">
 </video>
 
 <p>After around <strong><code class="language-plaintext highlighter-rouge">22hrs</code></strong> and 1024 successful glitches out of 621594 glitches, the whole firmware was extracted as shown in <a href="#full_mem">figure</a> below.</p>
