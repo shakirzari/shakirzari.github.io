@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Reversed the Fastrack Reflex 2.0 Smartwatch (4 CVEs &amp; PoCs) — Shakir Zari</title>
+  <meta name="description" content="Hands-on BLE and SWD hardware security walkthrough of the Fastrack Reflex 2.0 smartwatch covering CVE-2021-35951 to CVE-2021-35954, with packet captures, OpenOCD dumps, and 3 PoC videos.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+  <style>
+    .poc-box {
+      margin: 22px 0;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(0, 255, 200, 0.22);
+      background: rgba(0, 255, 200, 0.03);
+    }
+    .poc-box h4 {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: 15px;
+    }
+    .poc-box video {
+      width: 100%;
+      max-height: 520px;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+    .cve-chip {
+      display: inline-block;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ff7c8b;
+      background: rgba(255, 92, 108, 0.12);
+      border: 1px solid rgba(255, 92, 108, 0.35);
+      border-radius: 999px;
+      padding: 2px 10px;
+      text-decoration: none;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .cve-chip:hover {
+      background: rgba(255, 92, 108, 0.24);
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../resume.html">Resume</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../blog.html">&larr; Back to Blog</a>
+  <article class="article-card">
+    <h2 class="article-title">How I Reversed the Fastrack Reflex 2.0 Smartwatch</h2>
+    <p class="article-subtitle">Walking through BLE traffic analysis, fuzzing, and SWD firmware dumping — uncovering four vulnerabilities (CVE-2021-35951 – CVE-2021-35954) with PoC videos.</p>
+    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Disclosed: June 30, 2021</span><span>·</span><span>Blog</span></div>
+    <img src="../assets/img/posts/fastrack-reflex-2/poster.jpg" alt="How I Reversed the Fastrack Reflex 2.0 Smartwatch — CVE-2021-35951 to CVE-2021-35954" style="display:block;max-width:680px;width:100%;height:auto;margin:0 auto 24px;border-radius:12px;border:1px solid rgba(0,255,200,0.22);box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+
+    <div class="article-content">
+      <p>I was testing cheap Bluetooth smartwatches and finding plenty of security issues in them. When a colleague ordered a <strong>Fastrack Reflex 2.0</strong>, I asked to borrow it for a day — and that turned into a quick reverse-engineering session that uncovered four vulnerabilities over BLE and hardware debug interfaces.</p>
+
+      <p>Plenty of guides already cover BLE theory online, so this post skips the basics and focuses strictly on how I found and demonstrated each issue.</p>
+
+      <h2>Initial Setup</h2>
+      <p>I downloaded the official Fastrack companion app from the Play Store, exercised all features from my Android phone, and captured the Bluetooth HCI snoop log (PCAP) to inspect the BLE GATT writes in Wireshark. Every vulnerability below came from analyzing those captured packets and inspecting the PCB.</p>
+
+      <h2>Summary of Findings</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>CVE ID</th>
+            <th>Vulnerability</th>
+            <th>Interface</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="../cves/cve-2021-35951.html">CVE-2021-35951</a></td>
+            <td>Unauthenticated OTA Firmware Update (Nordic Legacy DFU 0.1)</td>
+            <td>BLE (<code>0x0017</code>)</td>
+          </tr>
+          <tr>
+            <td><a href="../cves/cve-2021-35952.html">CVE-2021-35952</a></td>
+            <td>Lack of BLE Pairing &amp; Access Control (Time/Date Modification)</td>
+            <td>BLE (<code>0x0017</code>)</td>
+          </tr>
+          <tr>
+            <td><a href="../cves/cve-2021-35953.html">CVE-2021-35953</a></td>
+            <td>Remote Denial of Service / Device Crash via BLE Fuzzing</td>
+            <td>BLE (<code>0x0017</code>)</td>
+          </tr>
+          <tr>
+            <td><a href="../cves/cve-2021-35954.html">CVE-2021-35954</a></td>
+            <td>Open SWD Debug Port (Firmware Dump &amp; Reflash)</td>
+            <td>Hardware (SWD)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>1. Unauthenticated Firmware Update (OTA) <a class="cve-chip" href="../cves/cve-2021-35951.html">CVE-2021-35951</a></h2>
+      <p>While analyzing the Bluetooth LE characteristics, I discovered that writing a specific command to handle <code>0x0017</code> (<code>befe444655010200f002</code> — where <code>44 46 55</code> is ASCII <code>DFU</code>) puts the watch directly into <strong>Device Firmware Update (DFU) mode</strong> without requiring pairing or authentication.</p>
+      <figure>
+        <img src="../assets/img/posts/fastrack-reflex-2/01-dfu-wireshark.png" alt="Wireshark BLE write request on handle 0x0017 sending befe444655010200f002 to trigger DFU mode" loading="lazy">
+        <figcaption>Wireshark capture showing the unauthenticated DFU trigger written to handle 0x0017 (ASCII "DFU")</figcaption>
+      </figure>
+
+      <p>Once in DFU mode, the watch exposes the Nordic Legacy DFU Service (<code>00001530-1212-efde-1523-785feabcd123</code>, DFU Version <code>0.1</code>) while remaining <strong>NOT BONDED</strong> — with no signature verification for OTA firmware updates. Using nRF Connect, an attacker within BLE range can upload a modified or malicious firmware image to alter behavior, brick the device, or even emulate HID input against the paired mobile device.</p>
+
+      <div style="display: flex;">
+        <figure>
+          <img src="../assets/img/posts/fastrack-reflex-2/03-nrf-dfu-service.png" alt="nRF Connect showing the Nordic Device Firmware Update service exposed while not bonded" loading="lazy">
+          <figcaption>Exposed Nordic DFU service (unbonded)</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/posts/fastrack-reflex-2/02-nrf-dfu-filetype.png" alt="nRF Connect DFU file type selection dialog" loading="lazy">
+          <figcaption>DFU upload prompt in nRF Connect</figcaption>
+        </figure>
+      </div>
+
+      <div class="poc-box">
+        <h4>PoC Video — Unauthenticated OTA Firmware Update (CVE-2021-35951)</h4>
+        <video controls preload="metadata" playsinline>
+          <source src="../assets/videos/fastrack-reflex-2/ota-dfu-poc.mp4" type="video/mp4">
+          Your browser does not support MP4 video. <a href="../assets/videos/fastrack-reflex-2/ota-dfu-poc.mp4">Download OTA PoC Video</a>.
+        </video>
+      </div>
+
+      <h2>2. Unauthorized Time, Date &amp; Month Control <a class="cve-chip" href="../cves/cve-2021-35952.html">CVE-2021-35952</a></h2>
+      <p>The same writable characteristic on handle <code>0x0017</code> also controls the watch's date and time with no BLE pairing or authorization check. Any attacker within BLE range can silently overwrite the displayed time, date, and month.</p>
+      <figure>
+        <img src="../assets/img/posts/fastrack-reflex-2/04-time-date-wireshark.png" alt="Wireshark capture of handle 0x0017 write request setting date and time" loading="lazy">
+        <figcaption>Handle 0x0017 write request updating date and time without pairing</figcaption>
+      </figure>
+
+      <p>Analyzed payload structure:</p>
+      <pre><code>be 01 02 fe 07 e4 02 (month) 01 (date) 06 0a 00 (hr) 16 (minute) 29 01</code></pre>
+
+      <h2>3. Remote Denial of Service (Device Crash via Fuzzing) <a class="cve-chip" href="../cves/cve-2021-35953.html">CVE-2021-35953</a></h2>
+      <p>Next, I fuzzed the last 3 bytes of the time/date payload on handle <code>0x0017</code> using the EXPLIoT framework's <code>ble.generic.fuzzchar</code> module:</p>
+      <pre><code>ef&gt; run ble.generic.fuzzchar -a da:6a:46:7b:c2:fe -n 0x0017 -w be0102fe07e40201060axxxxxxxx -r</code></pre>
+
+      <p>Sending crafted values caused the watch to crash and disconnect (<code>BTLEDisconnectError: Device disconnected</code>). In some cases the watch restarted after roughly 5 minutes; in other runs it hung inside ROM so Bluetooth stopped advertising altogether until power/reset recovery.</p>
+      <figure>
+        <img src="../assets/img/posts/fastrack-reflex-2/05-expliot-fuzzchar.png" alt="EXPLIoT ble.generic.fuzzchar terminal output showing BLE disconnect after fuzzing handle 0x0017" loading="lazy">
+        <figcaption>Fuzzing handle 0x0017 with EXPLIoT caused the device to crash and disconnect</figcaption>
+      </figure>
+
+      <div class="poc-box">
+        <h4>PoC Video — BLE Fuzzing Denial of Service (CVE-2021-35953)</h4>
+        <video controls preload="metadata" playsinline>
+          <source src="../assets/videos/fastrack-reflex-2/ble-fuzzing-dos-poc.mp4" type="video/mp4">
+          Your browser does not support MP4 video. <a href="../assets/videos/fastrack-reflex-2/ble-fuzzing-dos-poc.mp4">Download Fuzzing DoS PoC Video</a>.
+        </video>
+      </div>
+
+      <h2>4. Open SWD Port — Firmware Dump &amp; Manipulated Reflash <a class="cve-chip" href="../cves/cve-2021-35954.html">CVE-2021-35954</a></h2>
+      <p>Opening the smartwatch enclosure revealed exposed, labeled <strong>SWD (Serial Wire Debug)</strong> test pads right on the PCB (<code>3V</code>, <code>DIO</code>, <code>CLK</code>, <code>GND</code>) with debug access left unlocked.</p>
+      <figure>
+        <img src="../assets/img/posts/fastrack-reflex-2/06-swd-pcb-wires.png" alt="Fastrack Reflex 2.0 PCB with four wires soldered to the exposed SWD pads" loading="lazy">
+        <figcaption>Four wires soldered to the exposed SWD pads on the Fastrack Reflex 2.0 PCB</figcaption>
+      </figure>
+
+      <p>With OpenOCD connected over SWD, I could halt execution, single-step registers, dump the full 256 KB firmware image, modify it, and flash the manipulated firmware (<code>dump_hacked.bin</code>, 262,144 bytes) back onto the watch.</p>
+      <div style="display: flex;">
+        <figure>
+          <img src="../assets/img/posts/fastrack-reflex-2/07-openocd-halt.png" alt="OpenOCD halting and single-stepping the smartwatch CPU over SWD" loading="lazy">
+          <figcaption>Halting and single-stepping via OpenOCD</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/posts/fastrack-reflex-2/08-openocd-flash-hacked.png" alt="OpenOCD flashing dump_hacked.bin (262144 bytes) back onto the Fastrack Reflex 2.0" loading="lazy">
+          <figcaption>Flashing modified firmware (dump_hacked.bin) over SWD</figcaption>
+        </figure>
+      </div>
+
+      <div class="poc-box">
+        <h4>PoC Video — Open SWD Firmware Manipulation (CVE-2021-35954)</h4>
+        <video controls preload="metadata" playsinline>
+          <source src="../assets/videos/fastrack-reflex-2/swd-custom-firmware-poc.mp4" type="video/mp4">
+          Your browser does not support MP4 video. <a href="../assets/videos/fastrack-reflex-2/swd-custom-firmware-poc.mp4">Download SWD PoC Video</a>.
+        </video>
+      </div>
+
+      <h2>Responsible Disclosure Timeline</h2>
+      <ul>
+        <li><strong>17 Nov 2020</strong> — Reported all four vulnerabilities privately to Fastrack (following ISO 29147 guidance).</li>
+        <li><strong>30 Jun 2021</strong> — No response from vendor; proceeded to public disclosure.</li>
+        <li><strong>CVE IDs Assigned:</strong> <a href="../cves/cve-2021-35951.html">CVE-2021-35951</a>, <a href="../cves/cve-2021-35952.html">CVE-2021-35952</a>, <a href="../cves/cve-2021-35953.html">CVE-2021-35953</a>, and <a href="../cves/cve-2021-35954.html">CVE-2021-35954</a>.</li>
+      </ul>
+    </div>
+    <div class="article-archive-note">Research &amp; responsible disclosure by Shakir Zari on a personal test device, shared for defensive awareness.</div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5a0006706f3845d19098b431bbee083c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
