@@ -62,15 +62,15 @@
 </header>
 
 <main class="article-wrap">
-  <a class="article-back" href="../blog.html">&larr; Back to Blog</a>
+  <a class="article-back" href="../research.html">&larr; Back to Research</a>
   <article class="article-card">
     <h2 class="article-title">How I Reversed the Fastrack Reflex 2.0 Smartwatch</h2>
     <p class="article-subtitle">Walking through BLE traffic analysis, fuzzing, and SWD firmware dumping — uncovering four vulnerabilities (CVE-2021-35951 – CVE-2021-35954) with PoC videos.</p>
-    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Disclosed: June 30, 2021</span><span>·</span><span>Blog</span></div>
+    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Disclosed: June 30, 2021</span><span>·</span><span>Research</span></div>
     <img src="../assets/img/posts/fastrack-reflex-2/poster.jpg" alt="How I Reversed the Fastrack Reflex 2.0 Smartwatch — CVE-2021-35951 to CVE-2021-35954" style="display:block;max-width:680px;width:100%;height:auto;margin:0 auto 24px;border-radius:12px;border:1px solid rgba(0,255,200,0.22);box-shadow:0 12px 36px rgba(0,0,0,0.6);">
 
     <div class="article-content">
-      <p>I was testing cheap Bluetooth smartwatches and finding plenty of security issues in them. When a colleague ordered a <strong>Fastrack Reflex 2.0</strong>, I asked to borrow it for a day — and that turned into a quick reverse-engineering session that uncovered four vulnerabilities over BLE and hardware debug interfaces.</p>
+      <p>While researching the security of budget Bluetooth smartwatches, I obtained a <strong>Fastrack Reflex 2.0</strong> for security testing. A hands-on analysis of its BLE traffic and PCB uncovered four vulnerabilities across both the wireless interface and the hardware debug port.</p>
 
       <p>Plenty of guides already cover BLE theory online, so this post skips the basics and focuses strictly on how I found and demonstrated each issue.</p>
 
