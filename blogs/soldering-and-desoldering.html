@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soldering &amp; De-soldering Basics for Hardware Hacking — Shakir Zari</title>
+  <meta name="description" content="A beginner-friendly guide to soldering and de-soldering tools, tip tinning, SMD rework, solder wick, good vs bad joints, and safety — essential skills for hardware hacking.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/article.css">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.ico" type="image/x-icon">
+</head>
+<body>
+<header>
+  <h1>Shakir Zari</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../research.html">Research</a>
+    <a href="../cves.html">CVEs</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../resume.html">Resume</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="article-wrap">
+  <a class="article-back" href="../blog.html">&larr; Back to Blog</a>
+  <article class="article-card">
+    <h2 class="article-title">Soldering &amp; De-soldering Basics</h2>
+    <p class="article-subtitle">Essential bench skills for anyone looking to get into hardware hacking.</p>
+    <div class="article-meta"><span>By <strong>Shakir Zari</strong></span><span>·</span><span>Published: December 22, 2026</span><span>·</span><span>Blog</span></div>
+    <img src="../assets/img/posts/soldering-and-desoldering/poster.jpg" alt="Soldering &amp; De-soldering Basics for Hardware Hacking" style="display:block;max-width:680px;width:100%;height:auto;margin:0 auto 24px;border-radius:12px;border:1px solid rgba(0,255,200,0.22);box-shadow:0 12px 36px rgba(0,0,0,0.6);">
+
+    <div class="article-content">
+      <p>The most fundamental skill needed to assemble any electronic project — and to get started in hardware hacking — is soldering and de-soldering. It takes some practice to make a clean joint, but like riding a bicycle, once learned it is never forgotten. The idea is simple: join electrical parts together to form an electrical connection using a molten mixture of tin and lead (solder) and a soldering iron. A wide range of soldering irons is available; the right one depends on your budget and how serious your interest in electronics and hardware hacking is.</p>
+
+      <h2>Soldering Tools</h2>
+      <ol>
+        <li>Vise</li>
+        <li>Safety glasses</li>
+        <li>Soldering wire</li>
+        <li>Tweezers</li>
+        <li>Diagonal cutters</li>
+        <li>Needle-nose pliers</li>
+        <li>Soldering iron</li>
+        <li>Solder wick</li>
+        <li>Damp sponge / brass tip cleaner</li>
+        <li>PCB cleaning brush</li>
+        <li>IP cleaner (isopropyl alcohol)</li>
+        <li>Soldering and de-soldering flux</li>
+        <li>Wire stripper</li>
+      </ol>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/01-tools-overview.png" alt="Essential soldering and de-soldering tools laid out on a workbench" loading="lazy">
+        <figcaption>Basic soldering and de-soldering toolkit</figcaption>
+      </figure>
+
+      <h2>Soldering Iron</h2>
+      <p>A soldering iron is a hand tool used in soldering. It supplies heat to melt solder so that it can flow into the joint between two workpieces.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/02-soldering-iron.png" alt="Soldering iron handpiece" loading="lazy">
+        <figcaption>Soldering iron</figcaption>
+      </figure>
+
+      <h2>Solder</h2>
+      <ul>
+        <li>Solder is an alloy of tin and lead.</li>
+        <li>The solder commonly used for electronics is frequently called 60/40 solder (eutectic 63/37 solder is 63% tin and 37% lead).</li>
+        <li>60/40 solder melts at 361&deg;F (183&deg;C).</li>
+        <li><strong>Lead-free solder:</strong> As of July 1, 2006, European laws mandated that new electronics be entirely lead-free. As of yet, no similar federal laws exist in the United States.</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/03-solder-wire.png" alt="Spool of solder wire" loading="lazy">
+        <figcaption>Solder wire spool</figcaption>
+      </figure>
+
+      <h2>Soldering Iron Care &amp; Maintenance</h2>
+      <ul>
+        <li>A soldering iron tip must be coated with a thin layer of solder to allow proper heat transfer to the workpiece.</li>
+        <li>This procedure is called <strong>tinning</strong>.</li>
+        <li>The tip must be kept coated with a shiny layer of solder by occasionally wiping it and applying solder directly to the tip.</li>
+      </ul>
+      <div style="display: flex;">
+        <figure>
+          <img src="../assets/img/posts/soldering-and-desoldering/04-untinned-tip.png" alt="Untinned oxidized soldering iron tip" loading="lazy">
+          <figcaption>Untinned soldering iron tip</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/posts/soldering-and-desoldering/05-tinned-tip.png" alt="Properly tinned shiny soldering iron tip" loading="lazy">
+          <figcaption>Tinned soldering iron tip</figcaption>
+        </figure>
+      </div>
+
+      <h2>Tinning Process</h2>
+      <ul>
+        <li>An untinned soldering iron tip looks like this:</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/06-tinning-untinned.png" alt="Untinned soldering iron tip before tinning" loading="lazy">
+        <figcaption>Untinned tip</figcaption>
+      </figure>
+
+      <ul>
+        <li>Apply solder directly to the soldering iron tip.</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/07-tinning-apply-solder.png" alt="Applying solder wire to the soldering iron tip" loading="lazy">
+        <figcaption>Applying solder to the tip</figcaption>
+      </figure>
+
+      <ul>
+        <li>Use a damp sponge to clean the tip.</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/08-tinning-damp-sponge.png" alt="Cleaning soldering iron tip on a damp yellow sponge" loading="lazy">
+        <figcaption>Cleaning the tip on a damp sponge</figcaption>
+      </figure>
+
+      <ul>
+        <li>Roll the tip gently on the damp sponge.</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/09-tinning-roll-sponge.png" alt="Rolling soldering iron tip across damp sponge" loading="lazy">
+        <figcaption>Rolling the tip on a damp sponge</figcaption>
+      </figure>
+
+      <ul>
+        <li>A properly tinned soldering iron tip:</li>
+      </ul>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/05-tinned-tip.png" alt="Properly tinned soldering iron tip" loading="lazy">
+        <figcaption>Properly tinned tip</figcaption>
+      </figure>
+
+      <h2>Soldering Process</h2>
+      <p><strong>1.</strong> First, clean the pads where you are going to solder the IC or component.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/10-solder-step1-clean-pads.png" alt="Cleaned PCB pads before soldering an IC" loading="lazy">
+        <figcaption>Clean the PCB pads</figcaption>
+      </figure>
+
+      <p><strong>2.</strong> Identify the correct polarity (pinout) of the component. As shown in the figure, the IC has a small round dot that indicates pin 1.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/11-solder-step2-ic-pin1.png" alt="Pointing to the pin 1 dot on the IC package" loading="lazy">
+        <figcaption>Identify pin 1 on the IC</figcaption>
+      </figure>
+
+      <p><strong>3.</strong> Identify the correct polarity (pinout) on the PCB. As shown in the figure, there is a marking indicating IC pin 1 so it is soldered in the right direction.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/12-solder-step3-pcb-pin1.png" alt="Pin 1 orientation mark on the PCB footprint" loading="lazy">
+        <figcaption>Identify pin 1 on the PCB</figcaption>
+      </figure>
+
+      <p><strong>4.</strong> Apply soldering flux onto the pads, then tack one corner pin with solder.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/13-solder-step4-flux-tack.png" alt="Applying flux and tinning one pad on the PCB" loading="lazy">
+        <figcaption>Apply flux and solder one pin</figcaption>
+      </figure>
+
+      <p><strong>5.</strong> Use tweezers to hold the component and place it in the proper orientation.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/14-solder-step5-place-ic.png" alt="Holding the IC in place on the PCB footprint" loading="lazy">
+        <figcaption>Hold and place the IC with tweezers</figcaption>
+      </figure>
+
+      <p><strong>6.</strong> Align all pins with their pads.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/15-solder-step6-align-pins.png" alt="All IC pins aligned with PCB pads" loading="lazy">
+        <figcaption>Align all pins</figcaption>
+      </figure>
+
+      <p><strong>7.</strong> Solder all remaining pins. Avoid using extra solder (which is difficult to remove), and do not press the soldering iron down on the IC pins. If any pins get shorted together, apply soldering flux and gently draw the iron tip along them.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/16-solder-step7-solder-pins.png" alt="Soldering the remaining pins of the IC" loading="lazy">
+        <figcaption>Solder all pins</figcaption>
+      </figure>
+
+      <p><strong>8.</strong> A properly soldered IC looks like the figure below.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/17-solder-step8-finished-ic.png" alt="Finished soldered IC on the PCB" loading="lazy">
+        <figcaption>Finished soldering</figcaption>
+      </figure>
+
+      <h2>A Good Solder Joint</h2>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/18-good-solder-joint.png" alt="Close-up of clean solder joints on an STM32F411RET6 microcontroller" loading="lazy">
+        <figcaption>A clean, properly soldered IC</figcaption>
+      </figure>
+      <ul>
+        <li>Smooth</li>
+        <li>Bright</li>
+        <li>Shiny</li>
+        <li>Clean</li>
+        <li>Concave fillet</li>
+      </ul>
+
+      <h2>Bad Solder Connections</h2>
+      <div style="display: flex;">
+        <figure>
+          <img src="../assets/img/posts/soldering-and-desoldering/19-bad-too-little.png" alt="Bad solder joint with too little solder" loading="lazy">
+          <figcaption>Too little solder</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/posts/soldering-and-desoldering/20-bad-too-much.png" alt="Bad solder joint with too much solder" loading="lazy">
+          <figcaption>Too much solder</figcaption>
+        </figure>
+      </div>
+      <div style="display: flex;">
+        <figure>
+          <img src="../assets/img/posts/soldering-and-desoldering/21-bad-pins-shorted.png" alt="IC pins shorted together with a solder bridge" loading="lazy">
+          <figcaption>IC pins shorted</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/posts/soldering-and-desoldering/22-bad-pins-shorted-crossed.png" alt="Misaligned IC with shorted pins" loading="lazy">
+          <figcaption>Pins shorted and IC misaligned</figcaption>
+        </figure>
+      </div>
+
+      <h2>De-soldering Process: Hot Air Station</h2>
+      <p>A <strong>hot air station</strong> is used to remove SMD components and ICs that cannot be removed with a standard soldering iron.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/23-hot-air-station.png" alt="Soldron 878D hot air rework station" loading="lazy">
+        <figcaption>Hot air rework station</figcaption>
+      </figure>
+
+      <p><strong>1.</strong> Set the hot air station temperature to 300–400&deg;C. Hold the component you want to de-solder with tweezers in one hand and the hot air gun in the other.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/24-desolder-hotair-step1.png" alt="Holding the hot air nozzle over the IC with tweezers ready" loading="lazy">
+        <figcaption>Position the hot air gun and tweezers</figcaption>
+      </figure>
+
+      <p><strong>2.</strong> Heat all sides equally. Do not overheat, as this can damage the component. Do not push or pull the component with the tweezers — that can bend pins or lift PCB traces.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/25-desolder-hotair-step2.png" alt="Heating all sides of the IC evenly with hot air" loading="lazy">
+        <figcaption>Heat all sides equally</figcaption>
+      </figure>
+
+      <p><strong>3.</strong> Once properly heated, the component will start to move. Gently lift it off the board using the tweezers.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/26-desolder-hotair-step3.png" alt="Lifting the heated IC off the PCB with tweezers" loading="lazy">
+        <figcaption>Lift the component once the solder reflows</figcaption>
+      </figure>
+
+      <h2>De-soldering Process: Solder Wick</h2>
+      <p><strong>1.</strong> Solder wick is finely braided copper used to absorb excess solder from a de-soldered connection.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/27-desolder-wick-step1.png" alt="Placing copper solder wick over the PCB pads" loading="lazy">
+        <figcaption>Position the solder wick over the pads</figcaption>
+      </figure>
+
+      <p><strong>2.</strong> Apply the solder wick and soldering iron to the de-soldered connection. The wick will draw the excess solder off the PCB pads.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/28-desolder-wick-step2.png" alt="Pressing the soldering iron tip onto the solder wick to absorb excess solder" loading="lazy">
+        <figcaption>Draw excess solder into the wick</figcaption>
+      </figure>
+
+      <p><strong>3.</strong> After removing the excess solder, use IP cleaner and a brush to clean off the melted flux residue (which appears yellow or blackish).</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/29-desolder-clean-ipa.png" alt="Cleaning flux residue from the PCB using a brush and isopropyl alcohol" loading="lazy">
+        <figcaption>Clean flux residue with IP cleaner</figcaption>
+      </figure>
+
+      <p><strong>4.</strong> Now the soldering pads look shiny and clean.</p>
+      <figure>
+        <img src="../assets/img/posts/soldering-and-desoldering/30-desolder-shiny-pads.png" alt="Clean, shiny PCB pads ready for rework" loading="lazy">
+        <figcaption>Clean, shiny PCB pads</figcaption>
+      </figure>
+
+      <h2>Soldering Safety</h2>
+      <ol>
+        <li>Wear safety glasses when soldering. This includes anyone near someone who is soldering.</li>
+        <li>Place the soldering iron in an approved holder when not in use. The iron is hot and can cause burns.</li>
+        <li>Position the soldering iron so that the cord does not get caught on your arms or on others.</li>
+        <li>Ensure proper ventilation.</li>
+        <li>Verify that the type of solder is safe to use in your working environment.</li>
+        <li>Secure the components to be soldered before beginning.</li>
+        <li>Give yourself plenty of workspace.</li>
+        <li>Use a properly sized tip for the soldering job.</li>
+        <li>Verify that the soldering iron tip is in good condition and has not been damaged.</li>
+        <li>Check the power cord for burned or melted sections that expose bare wires. Label damaged cords <strong>DO NOT USE</strong> and have them repaired or replaced.</li>
+        <li>Do not touch molten solder — it is hot!</li>
+        <li>Make sure the solder strand is long enough to keep your fingers away from the hot iron.</li>
+        <li>Tie back long hair and remove or tuck in loose clothing.</li>
+        <li>Use heat sinks for heat-sensitive parts and allow sufficient cooling time before removing parts.</li>
+        <li>Do not flick solder off the iron — flicking can spray hot solder onto skin or eyes.</li>
+        <li>Hold the scrap end when cutting excess leads so the clipping is not launched into the air.</li>
+        <li>Cut leads evenly with wire cutters.</li>
+        <li>Make sure leads do not short across other traces or leads.</li>
+        <li>Thoroughly wash your hands after handling solder.</li>
+      </ol>
+
+      <p>If you want to get into hardware hacking, these soldering and de-soldering basics are essential skills you will use on almost every board you work on.</p>
+    </div>
+  </article>
+</main>
+
+<footer>© 2026 Shakir Zari — Built with GitHub Pages</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5a0006706f3845d19098b431bbee083c"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
